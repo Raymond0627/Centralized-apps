@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-02T06:47:43Z",
+    "last_updated": "2026-12-02T07:36:59Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.3-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.5-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.3",
-        "tag": "v1.7.3",
-        "name": "Lumeed Pcount v1.7.3",
-        "published_at": "2026-12-02T06:32:17Z",
+        "version": "v1.7.5",
+        "tag": "v1.7.5",
+        "name": "Lumeed Pcount v1.7.5",
+        "published_at": "2026-12-02T07:35:46Z",
         "file_size": "87.3 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.3/Lumeed-Pcount-Setup-1.7.3-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.3-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.5/Lumeed-Pcount-Setup-1.7.5-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.5-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## ECMS Drive update\n\n- Folder contents view for the selected ECMS folder\n- Select one, multiple, or all documents\n- Create new ECMS folders from the UI\n- Delete selected documents through API 9\n- Delete now requires typing DELETE to confirm\n- Deleted documents are tracked for re-check/retry\n- Production pcountsystem 24-hour token preset; old UAT presets removed\n- 258 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved."
+        "changelog": "## Fixes and improvements\n\n- Base URL now accepts a pasted token/API endpoint and normalizes it to the server root\n- Built-in non-secret ECMS Production \u2014 pcountsystem preset template for fresh machines\n- Default server and cabinets now point to production\n- Network failures retry for 3 minutes with backoff before marking a file failed\n- Network retry window is configurable in Settings\n- 259 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
       },
       "releases": [
+        {
+          "version": "v1.7.5",
+          "tag": "v1.7.5",
+          "name": "Lumeed Pcount v1.7.5",
+          "published_at": "2026-12-02T07:35:46Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.5/Lumeed-Pcount-Setup-1.7.5-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.5-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Fixes and improvements\n\n- Base URL now accepts a pasted token/API endpoint and normalizes it to the server root\n- Built-in non-secret ECMS Production \u2014 pcountsystem preset template for fresh machines\n- Default server and cabinets now point to production\n- Network failures retry for 3 minutes with backoff before marking a file failed\n- Network retry window is configurable in Settings\n- 259 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
+        },
         {
           "version": "v1.7.3",
           "tag": "v1.7.3",
