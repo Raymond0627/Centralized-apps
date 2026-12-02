@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-02T01:50:46Z",
+    "last_updated": "2026-12-02T06:47:43Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.2.9-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.3-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,39 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.2.9",
-        "tag": "v1.2.9",
-        "name": "v1.2.9",
-        "published_at": "2026-10-23T02:48:49Z",
-        "file_size": "86.0 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.2.9/Lumeed-Pcount-Setup-1.2.9-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.2.9-x64.exe",
+        "version": "v1.7.3",
+        "tag": "v1.7.3",
+        "name": "Lumeed Pcount v1.7.3",
+        "published_at": "2026-12-02T06:32:17Z",
+        "file_size": "87.3 MB",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.3/Lumeed-Pcount-Setup-1.7.3-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.3-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "New Batch Unzip tab: pick a parent folder (local or network) and one click finds every .zip in the tree, extracts each into a new folder beside it with the zip's name, and deletes the original zip after a fully successful extract.\n\n- Collisions use unique names: foo.zip -> foo, foo (1), foo (2), ... (never overwrites)\n- Nested zips produced by extraction are extracted recursively\n- Output is staged and moved into place, so failures/cancels leave no partial folders and keep the original zip\n- Guards for zip-slip paths, archive bombs, duplicate entries, corrupt/encrypted/locked zips\n- Live progress cards and a per-zip results table"
+        "changelog": "## ECMS Drive update\n\n- Folder contents view for the selected ECMS folder\n- Select one, multiple, or all documents\n- Create new ECMS folders from the UI\n- Delete selected documents through API 9\n- Delete now requires typing DELETE to confirm\n- Deleted documents are tracked for re-check/retry\n- Production pcountsystem 24-hour token preset; old UAT presets removed\n- 258 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved."
       },
       "releases": [
+        {
+          "version": "v1.7.3",
+          "tag": "v1.7.3",
+          "name": "Lumeed Pcount v1.7.3",
+          "published_at": "2026-12-02T06:32:17Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.3/Lumeed-Pcount-Setup-1.7.3-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.3-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## ECMS Drive update\n\n- Folder contents view for the selected ECMS folder\n- Select one, multiple, or all documents\n- Create new ECMS folders from the UI\n- Delete selected documents through API 9\n- Delete now requires typing DELETE to confirm\n- Deleted documents are tracked for re-check/retry\n- Production pcountsystem 24-hour token preset; old UAT presets removed\n- 258 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved."
+        },
+        {
+          "version": "v1.7.1",
+          "tag": "v1.7.1",
+          "name": "Lumeed Pcount v1.7.1",
+          "published_at": "2026-12-02T05:41:39Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.1/Lumeed-Pcount-Setup-1.7.1-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.1-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## ECMS Drive\n\n- New ECMS Drive tab with drag-and-drop PDFs/folders, remote ECMS folder tree, upload queue and history.\n- Durable SQLite ledger skips verified uploads, retries failures, flags modified files and recovers interrupted uploads.\n- Upload verification against ECMS folder listings.\n- Imports ECMS exception/remarks CSV reports and writes a per-run CSV report.\n- 24-hour token mode is the default; 60-second token mode is available for testing.\n- Credential presets are stored locally and encrypted with Windows DPAPI; no credentials are included in the source.\n\n## Also included\n\n- No-PDF Folders tab.\n\n## Install\n\nDownload the attached installer and run it. Existing local settings and upload ledger are preserved."
+        },
         {
           "version": "v1.2.9",
           "tag": "v1.2.9",
