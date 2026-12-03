@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-03T08:04:56Z",
+    "last_updated": "2026-12-03T09:02:26Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.9-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.10-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.9",
-        "tag": "v1.7.9",
-        "name": "Lumeed Pcount v1.7.9",
-        "published_at": "2026-12-03T07:55:21Z",
+        "version": "v1.7.10",
+        "tag": "v1.7.10",
+        "name": "Lumeed Pcount v1.7.10",
+        "published_at": "2026-12-03T08:56:40Z",
         "file_size": "87.3 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.9/Lumeed-Pcount-Setup-1.7.9-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.9-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.10/Lumeed-Pcount-Setup-1.7.10-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.10-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## Automatic updates\n\n- Checks the latest public GitHub release at startup and from Settings\n- Shows the new version and release notes before downloading\n- Verifies installer size and SHA-256 digest when GitHub provides one\n- Downloads in the background, closes the app, installs silently and restarts\n- Windows asks for administrator permission because the app is installed under Program Files\n- **Later** postpones the same version for 24 hours, but a newer release is always offered\n- **Release page** opens the latest release for manual download\n- Includes ECMS preflight, lazy hashing, dropped-folder indicator and 3-minute retry from previous releases\n- 263 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
+        "changelog": "## Fix: ECMS Invalid Path on long folder names\n\nECMS rejects folder names longer than 30 characters. The app was sending long local folder names unchanged, causing:`n\n`Folder name is wrong, Invalid Path`\n\nThis release:\n\n- Shortens every ECMS folder name to 30 characters or fewer\n- Keeps a readable prefix and adds a stable 6-character hash suffix\n- Gives different suffix when two long names share the same prefix\n- Ignores stale failed ledger paths so the shortened target can be uploaded\n- Re-drop the failed folder after updating; the affected files will upload to the shortened ECMS folder\n\nIncludes the automatic updater from v1.7.9.\n\n267 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings and upload ledger are preserved."
       },
       "releases": [
+        {
+          "version": "v1.7.10",
+          "tag": "v1.7.10",
+          "name": "Lumeed Pcount v1.7.10",
+          "published_at": "2026-12-03T08:56:40Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.10/Lumeed-Pcount-Setup-1.7.10-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.10-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Fix: ECMS Invalid Path on long folder names\n\nECMS rejects folder names longer than 30 characters. The app was sending long local folder names unchanged, causing:`n\n`Folder name is wrong, Invalid Path`\n\nThis release:\n\n- Shortens every ECMS folder name to 30 characters or fewer\n- Keeps a readable prefix and adds a stable 6-character hash suffix\n- Gives different suffix when two long names share the same prefix\n- Ignores stale failed ledger paths so the shortened target can be uploaded\n- Re-drop the failed folder after updating; the affected files will upload to the shortened ECMS folder\n\nIncludes the automatic updater from v1.7.9.\n\n267 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings and upload ledger are preserved."
+        },
         {
           "version": "v1.7.9",
           "tag": "v1.7.9",
