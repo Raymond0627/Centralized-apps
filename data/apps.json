@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-03T06:46:39Z",
+    "last_updated": "2026-12-03T08:04:56Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.7-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.9-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,39 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.7",
-        "tag": "v1.7.7",
-        "name": "Lumeed Pcount v1.7.7",
-        "published_at": "2026-12-02T10:17:33Z",
+        "version": "v1.7.9",
+        "tag": "v1.7.9",
+        "name": "Lumeed Pcount v1.7.9",
+        "published_at": "2026-12-03T07:55:21Z",
         "file_size": "87.3 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.7/Lumeed-Pcount-Setup-1.7.7-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.7-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.9/Lumeed-Pcount-Setup-1.7.9-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.9-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## Performance and tracking\n\n- New files are hashed only when their upload starts; no more pre-hashing the entire folder\n- Folder selection now uses one ECMS listing for both child folders and documents\n- Destination bar shows exactly which folder(s) you dropped\n- History shows the local source root for each upload\n- Uploads use fewer HTTP round trips\n- Includes the 3-minute network retry window and base-URL normalization from v1.7.5\n- 259 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
+        "changelog": "## Automatic updates\n\n- Checks the latest public GitHub release at startup and from Settings\n- Shows the new version and release notes before downloading\n- Verifies installer size and SHA-256 digest when GitHub provides one\n- Downloads in the background, closes the app, installs silently and restarts\n- Windows asks for administrator permission because the app is installed under Program Files\n- **Later** postpones the same version for 24 hours, but a newer release is always offered\n- **Release page** opens the latest release for manual download\n- Includes ECMS preflight, lazy hashing, dropped-folder indicator and 3-minute retry from previous releases\n- 263 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
       },
       "releases": [
+        {
+          "version": "v1.7.9",
+          "tag": "v1.7.9",
+          "name": "Lumeed Pcount v1.7.9",
+          "published_at": "2026-12-03T07:55:21Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.9/Lumeed-Pcount-Setup-1.7.9-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.9-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Automatic updates\n\n- Checks the latest public GitHub release at startup and from Settings\n- Shows the new version and release notes before downloading\n- Verifies installer size and SHA-256 digest when GitHub provides one\n- Downloads in the background, closes the app, installs silently and restarts\n- Windows asks for administrator permission because the app is installed under Program Files\n- **Later** postpones the same version for 24 hours, but a newer release is always offered\n- **Release page** opens the latest release for manual download\n- Includes ECMS preflight, lazy hashing, dropped-folder indicator and 3-minute retry from previous releases\n- 263 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
+        },
+        {
+          "version": "v1.7.8",
+          "tag": "v1.7.8",
+          "name": "Lumeed Pcount v1.7.8",
+          "published_at": "2026-12-03T07:23:27Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.8/Lumeed-Pcount-Setup-1.7.8-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.8-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## ECMS preflight\n\n- Before uploading, the app now lists each target ECMS folder once\n- Files already present are marked Already in ECMS and skipped before an upload request is sent\n- This fixes duplicate upload attempts across laptops and folders that already contain hundreds of documents\n- Only genuinely missing files are uploaded\n- Preflight-present files are recorded in the ledger for future drops\n- Includes lazy hashing, dropped-folder indicator, 3-minute retry and base-URL normalization from v1.7.7\n- 260 tests passing\n\n## Install\n\nDownload the attached installer. Existing local settings and upload ledger are preserved.\n\nThe production API key/password are not included in this public repository; enter them once per machine."
+        },
         {
           "version": "v1.7.7",
           "tag": "v1.7.7",
