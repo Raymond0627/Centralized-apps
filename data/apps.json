@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-03T09:02:26Z",
+    "last_updated": "2026-12-04T07:40:03Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.10-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.13-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,50 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.10",
-        "tag": "v1.7.10",
-        "name": "Lumeed Pcount v1.7.10",
-        "published_at": "2026-12-03T08:56:40Z",
+        "version": "v1.7.13",
+        "tag": "v1.7.13",
+        "name": "Lumeed Pcount v1.7.13",
+        "published_at": "2026-12-04T04:52:21Z",
         "file_size": "87.3 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.10/Lumeed-Pcount-Setup-1.7.10-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.10-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.13/Lumeed-Pcount-Setup-1.7.13-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.13-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## Fix: ECMS Invalid Path on long folder names\n\nECMS rejects folder names longer than 30 characters. The app was sending long local folder names unchanged, causing:`n\n`Folder name is wrong, Invalid Path`\n\nThis release:\n\n- Shortens every ECMS folder name to 30 characters or fewer\n- Keeps a readable prefix and adds a stable 6-character hash suffix\n- Gives different suffix when two long names share the same prefix\n- Ignores stale failed ledger paths so the shortened target can be uploaded\n- Re-drop the failed folder after updating; the affected files will upload to the shortened ECMS folder\n\nIncludes the automatic updater from v1.7.9.\n\n267 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings and upload ledger are preserved."
+        "changelog": "## Clean Names: leave one .pdf extension\n\nNames like these now become a single `.pdf` file:`n\n- `Report.pdf.pdf` -> `Report.pdf`\n- `Report.docx.pdf` -> `Report.pdf`\n- `Report.doc.pdf` -> `Report.pdf`\n- `Report.pptx.pdf` -> `Report.pdf`\n\nPeriods that are part of the filename are kept, such as `No. 27-2005` and `A.Ababat`. If the cleaned name already exists, the normal collision handling still applies (`_1` suffix or duplicate detection).\n\nThe new **Leave one .pdf extension** checkbox is on by default on the Clean Names tab. Changing either cleanup rule after a scan requires scanning again.\n\n291 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings, upload ledger and history are preserved."
       },
       "releases": [
+        {
+          "version": "v1.7.13",
+          "tag": "v1.7.13",
+          "name": "Lumeed Pcount v1.7.13",
+          "published_at": "2026-12-04T04:52:21Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.13/Lumeed-Pcount-Setup-1.7.13-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.13-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Clean Names: leave one .pdf extension\n\nNames like these now become a single `.pdf` file:`n\n- `Report.pdf.pdf` -> `Report.pdf`\n- `Report.docx.pdf` -> `Report.pdf`\n- `Report.doc.pdf` -> `Report.pdf`\n- `Report.pptx.pdf` -> `Report.pdf`\n\nPeriods that are part of the filename are kept, such as `No. 27-2005` and `A.Ababat`. If the cleaned name already exists, the normal collision handling still applies (`_1` suffix or duplicate detection).\n\nThe new **Leave one .pdf extension** checkbox is on by default on the Clean Names tab. Changing either cleanup rule after a scan requires scanning again.\n\n291 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings, upload ledger and history are preserved."
+        },
+        {
+          "version": "v1.7.12",
+          "tag": "v1.7.12",
+          "name": "Lumeed Pcount v1.7.12",
+          "published_at": "2026-12-04T01:54:52Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.12/Lumeed-Pcount-Setup-1.7.12-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.12-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Clean Names: remove special characters\n\nECMS rejects filenames containing punctuation with `Special characters not allowed`. The Clean Names tab now has a default-on **Remove special characters** option.\n\n- Apostrophes are removed: `Agent's` becomes `Agents`n- Hyphens and commas become spaces: `10-2017,OnLine` becomes `10 2017 OnLine`n- Parentheses, hashes and other punctuation become spaces\n- Letters, numbers, spaces, underscores and periods are kept\n- The existing `&` to `and` and `\u00f1` to `n` rules still apply\n- The preview shows every new name before anything is renamed, and the latest run can still be undone\n\nIf the rule is changed after a scan, the preview is invalidated and you must scan again.\n\n278 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings, upload ledger and history are preserved."
+        },
+        {
+          "version": "v1.7.11",
+          "tag": "v1.7.11",
+          "name": "Lumeed Pcount v1.7.11",
+          "published_at": "2026-12-03T10:47:08Z",
+          "file_size": "87.3 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.11/Lumeed-Pcount-Setup-1.7.11-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.11-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Faster checking for large drops\n\nDropping tens of thousands of files made the checking phase open the upload ledger once per PDF. This release removes that bottleneck.\n\n- Loads the upload ledger once into an in-memory snapshot\n- Matches files by source and by ECMS target without per-file database queries\n- Updates the checking progress every 100 files instead of every file\n- Inserts already-present ECMS files into the ledger in one transaction per folder\n- Refreshes the queue and remote document lists with a single notification\n\nThe ECMS folder preflight still runs one folder at a time to stay within API limits.\n\n267 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings, upload ledger and history are preserved."
+        },
         {
           "version": "v1.7.10",
           "tag": "v1.7.10",
