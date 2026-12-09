@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-09T03:35:44Z",
+    "last_updated": "2026-12-09T20:23:04Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.13-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.14-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.13",
-        "tag": "v1.7.13",
-        "name": "Lumeed Pcount v1.7.13",
-        "published_at": "2026-12-04T04:52:21Z",
-        "file_size": "87.3 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.13/Lumeed-Pcount-Setup-1.7.13-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.13-x64.exe",
+        "version": "v1.7.14",
+        "tag": "v1.7.14",
+        "name": "Lumeed Pcount v1.7.14",
+        "published_at": "2026-12-09T10:07:06Z",
+        "file_size": "97.1 MB",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.14/Lumeed-Pcount-Setup-1.7.14-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.14-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## Clean Names: leave one .pdf extension\n\nNames like these now become a single `.pdf` file:`n\n- `Report.pdf.pdf` -> `Report.pdf`\n- `Report.docx.pdf` -> `Report.pdf`\n- `Report.doc.pdf` -> `Report.pdf`\n- `Report.pptx.pdf` -> `Report.pdf`\n\nPeriods that are part of the filename are kept, such as `No. 27-2005` and `A.Ababat`. If the cleaned name already exists, the normal collision handling still applies (`_1` suffix or duplicate detection).\n\nThe new **Leave one .pdf extension** checkbox is on by default on the Clean Names tab. Changing either cleanup rule after a scan requires scanning again.\n\n291 tests passing.\n\n## Install\n\nDownload the attached installer or use the app's update prompt. Existing settings, upload ledger and history are preserved."
+        "changelog": "## Flatten tab\n\nAdds a dedicated **Flatten** tab that prepares ECMS-ready copies of a folder.\n\n- Copies the folder next to the source; originals are never modified\n- Default: only flattens PDFs with forms, signatures, object streams or xref streams\n- Optional: flatten every PDF\n- Copies non-PDF files by default\n- Renders pages at 300 DPI, including annotations and the visible signature\n- Writes clean image-only PDFs with no AcroForm, signature fields, object streams or xref streams\n- Runs in the background with progress and cancel\n- Failed PDFs keep their original copies and appear in the failure list\n\nImportant: the visible signature remains, but the original digital signature is no longer cryptographically valid after flattening.\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
       },
       "releases": [
+        {
+          "version": "v1.7.14",
+          "tag": "v1.7.14",
+          "name": "Lumeed Pcount v1.7.14",
+          "published_at": "2026-12-09T10:07:06Z",
+          "file_size": "97.1 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.14/Lumeed-Pcount-Setup-1.7.14-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.14-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Flatten tab\n\nAdds a dedicated **Flatten** tab that prepares ECMS-ready copies of a folder.\n\n- Copies the folder next to the source; originals are never modified\n- Default: only flattens PDFs with forms, signatures, object streams or xref streams\n- Optional: flatten every PDF\n- Copies non-PDF files by default\n- Renders pages at 300 DPI, including annotations and the visible signature\n- Writes clean image-only PDFs with no AcroForm, signature fields, object streams or xref streams\n- Runs in the background with progress and cancel\n- Failed PDFs keep their original copies and appear in the failure list\n\nImportant: the visible signature remains, but the original digital signature is no longer cryptographically valid after flattening.\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
+        },
         {
           "version": "v1.7.13",
           "tag": "v1.7.13",
