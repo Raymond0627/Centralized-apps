@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-09T20:23:04Z",
+    "last_updated": "2026-12-10T13:58:14Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.14-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.7.17-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,39 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.14",
-        "tag": "v1.7.14",
-        "name": "Lumeed Pcount v1.7.14",
-        "published_at": "2026-12-09T10:07:06Z",
+        "version": "v1.7.17",
+        "tag": "v1.7.17",
+        "name": "Lumeed Pcount v1.7.17",
+        "published_at": "2026-12-10T02:00:41Z",
         "file_size": "97.1 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.14/Lumeed-Pcount-Setup-1.7.14-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.14-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.17/Lumeed-Pcount-Setup-1.7.17-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.7.17-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## Flatten tab\n\nAdds a dedicated **Flatten** tab that prepares ECMS-ready copies of a folder.\n\n- Copies the folder next to the source; originals are never modified\n- Default: only flattens PDFs with forms, signatures, object streams or xref streams\n- Optional: flatten every PDF\n- Copies non-PDF files by default\n- Renders pages at 300 DPI, including annotations and the visible signature\n- Writes clean image-only PDFs with no AcroForm, signature fields, object streams or xref streams\n- Runs in the background with progress and cancel\n- Failed PDFs keep their original copies and appear in the failure list\n\nImportant: the visible signature remains, but the original digital signature is no longer cryptographically valid after flattening.\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
+        "changelog": "## ECMS Drive folder actions\n\n### Copy all paths\n\nRight-click a folder and choose **Copy all paths**. A blocking loading screen now shows progress and a Cancel button. Folder listings run with more parallelism and a per-folder timeout, so one slow ECMS response no longer makes the whole operation appear stuck.\n\n### Delete all files\n\nRight-click a folder and choose **Delete all files\u2026**. It recursively walks every subfolder and deletes only documents through the ECMS document-delete API. Folder objects are not deleted.\n\n- Confirmation is required before deletion\n- Blocking loading screen shows folders scanned and files deleted\n- Cancel stops the operation\n- Failed files are reported; deleted files go to ECMS trash\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
       },
       "releases": [
+        {
+          "version": "v1.7.17",
+          "tag": "v1.7.17",
+          "name": "Lumeed Pcount v1.7.17",
+          "published_at": "2026-12-10T02:00:41Z",
+          "file_size": "97.1 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.17/Lumeed-Pcount-Setup-1.7.17-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.17-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## ECMS Drive folder actions\n\n### Copy all paths\n\nRight-click a folder and choose **Copy all paths**. A blocking loading screen now shows progress and a Cancel button. Folder listings run with more parallelism and a per-folder timeout, so one slow ECMS response no longer makes the whole operation appear stuck.\n\n### Delete all files\n\nRight-click a folder and choose **Delete all files\u2026**. It recursively walks every subfolder and deletes only documents through the ECMS document-delete API. Folder objects are not deleted.\n\n- Confirmation is required before deletion\n- Blocking loading screen shows folders scanned and files deleted\n- Cancel stops the operation\n- Failed files are reported; deleted files go to ECMS trash\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
+        },
+        {
+          "version": "v1.7.15",
+          "tag": "v1.7.15",
+          "name": "Lumeed Pcount v1.7.15",
+          "published_at": "2026-12-10T01:02:46Z",
+          "file_size": "97.1 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.15/Lumeed-Pcount-Setup-1.7.15-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.7.15-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Copy all ECMS folder paths\n\nRight-click any folder in the **ECMS Drive** tree and choose **Copy all paths**.\n\nThe command recursively lists the selected folder and every subfolder, including folders that have not been expanded yet, then puts them on the clipboard one per line:\n\n``nIC MANILA PROD/Records/HR\nIC MANILA PROD/Records/HR/201 FILES\nIC MANILA PROD/Records/HR/201 FILES/ABABAT ALDRICH P\n``n\n- Paths use slash separators without spaces.\n- The selected folder is included.\n- Branches that cannot be listed are skipped with a warning; available paths are still copied.\n- Progress is shown in the ECMS Drive status line.\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
+        },
         {
           "version": "v1.7.14",
           "tag": "v1.7.14",
