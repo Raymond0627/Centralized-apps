@@ -211,6 +211,60 @@ Two helper scripts:
 
 ---
 
+## 3.3 Remote Application Lock (Control Center)
+
+The portal includes an admin-only kill switch for the desktop applications.
+It uses a **separate Firebase project** (`control-app-a4535`) so the Trueput
+dataset and its open rules are untouched.
+
+### How it works
+
+- `admin.html` signs in with a Firebase Auth email/password admin account.
+- Locking writes one document:
+
+  ```
+  lumeed_app_control/pcount
+  {
+    locked:    true,
+    message:   "Shown on the locked computer",
+    updatedAt: "2026-12-14T...",
+    updatedBy: "admin@example.com"
+  }
+  ```
+
+- Pcount 1.8.0+ reads the document at launch and every 5 minutes over the
+  Firestore REST API. A locked response replaces the app with a full-screen
+  lock and cancels running scans/uploads.
+- The public catalog reads the same document and shows a **Temporarily
+  locked** badge while disabling the installer download button.
+- The document is world-readable (the desktop apps have no login) and writable
+  only by the admin UID in [`firestore.control.rules`](firestore.control.rules).
+  Do not put sensitive information in the lock message.
+
+### One-time Firebase setup
+
+1. Open the **Control app** project (`control-app-a4535`).
+2. Authentication → Sign-in method → enable **Email/Password**.
+3. Authentication → Users → add the admin account. Copy its UID into
+   `firestore.control.rules` and publish the rules.
+4. Firestore → Data → create `lumeed_app_control/pcount` (the admin page can
+   also create it on the first save).
+5. Keep the project's web API key unrestricted, or restrict it to the
+   Identity Toolkit + Cloud Firestore APIs. Do **not** add HTTP-referrer
+   restrictions: the desktop app has no referrer.
+
+### Using the lock
+
+1. Open `admin.html` on the deployed portal and sign in.
+2. Edit the message, then click **Lock Pcount** or **Unlock Pcount**.
+3. Running apps react within 5 minutes; apps that launch afterwards react
+   immediately.
+
+> Only Pcount 1.8.0 or later checks the control document. Older installs must
+> update once before the switch can affect them.
+
+---
+
 ## 4. Releasing a New Version (Fully Automatic)
 
 Every time you release an update for **QScan**, **Pcount** or **Psplit**, the

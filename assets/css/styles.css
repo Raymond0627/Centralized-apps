@@ -1559,6 +1559,12 @@ main {
   border-color: rgba(30, 77, 176, 0.25);
 }
 
+.card-status-badge.locked {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
 .card-status-dot {
   width: 6px;
   height: 6px;
@@ -1583,6 +1589,26 @@ main {
   font-weight: 600;
   color: var(--brand);
   line-height: 1.4;
+}
+
+.card-lock-note {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: #D64545;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.app-card.is-locked {
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.app-card.is-locked::before {
+  background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(239, 68, 68, 0.08), transparent 60%);
 }
 
 .card-description {
@@ -1660,6 +1686,22 @@ main {
   background: var(--brand-gradient-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 22px var(--brand-glow);
+}
+
+.action-btn-primary:disabled,
+.action-btn-primary.is-locked,
+.action-btn-primary[aria-disabled="true"] {
+  background: linear-gradient(135deg, #F87171 0%, #DC2626 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.18);
+  cursor: not-allowed;
+  opacity: 0.78;
+  pointer-events: none;
+  transform: none;
+}
+
+.action-btn-primary.is-locked {
+  opacity: 0.9;
 }
 
 .action-btn-primary .btn-size-chip {
@@ -1781,6 +1823,22 @@ main {
   color: var(--text-dim);
 }
 
+.table-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  margin-left: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #DC2626;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 /* ==========================================================================
    SLIDE-OVER ARCHITECTURE & HARDWARE INSPECTOR DRAWER
    ========================================================================== */
@@ -1891,6 +1949,39 @@ main {
   padding: 0 28px;
   background: var(--solid);
   border-bottom: 1px solid var(--border);
+}
+
+.drawer-lock-notice {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: #D64545;
+}
+
+.drawer-lock-notice svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+}
+
+.drawer-lock-notice strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.drawer-lock-notice span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 .drawer-tab-btn {

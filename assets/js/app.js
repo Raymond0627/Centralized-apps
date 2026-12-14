@@ -6,6 +6,7 @@
    ========================================================================== */
 var ICONS = {
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
   calculator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
   doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.5 16.5 2 2"/></svg>',
@@ -231,6 +232,7 @@ var currentCategory = 'All';
 var currentView = 'grid';
 var activeApp = null;
 var previousFocusedElement = null;
+var controlStates = {};
 
 try {
   currentView = localStorage.getItem('lumeed-portal-view') || 'grid';
@@ -240,6 +242,67 @@ try {
 
 var $ = function(sel) { return document.querySelector(sel); };
 var $$ = function(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getControlState(app) {
+  return app ? controlStates[app.id] : null;
+}
+
+function isAppLocked(app) {
+  var state = getControlState(app);
+  return !!(state && state.locked);
+}
+
+function getLockMessage(app) {
+  var state = getControlState(app);
+  var message = state && state.message ? String(state.message).trim() : '';
+  if (!message || message === '""') {
+    return 'This application has been temporarily locked by Lumeed IT. Please contact the IT department for assistance.';
+  }
+  return message;
+}
+
+function refreshControlStates() {
+  if (!window.LumeedControl || typeof window.LumeedControl.fetchStates !== 'function') {
+    return;
+  }
+
+  window.LumeedControl.fetchStates().then(function(states) {
+    var next = states || {};
+    var changed = JSON.stringify(next) !== JSON.stringify(controlStates);
+    controlStates = next;
+
+    if (!changed) {
+      return;
+    }
+
+    renderCatalog();
+
+    var palette = $('#paletteOverlay');
+    if (palette && palette.classList.contains('is-open')) {
+      renderPaletteResults();
+    }
+
+    var drawer = $('#hardwareDrawer');
+    if (drawer && drawer.classList.contains('is-active') && activeApp) {
+      updateDrawerChrome();
+      var activeTab = document.querySelector('#drawerTabs button[aria-selected="true"]');
+      renderDrawerPanel(activeTab ? activeTab.dataset.tab : 'specs');
+    }
+  }).catch(function() {
+    // The desktop apps enforce the lock themselves; the catalog can fall back
+    // to its normal appearance when Firestore is unreachable.
+  });
+}
+
 
 var catalogOutput = $('#catalogOutput');
 var filterChipsEl = $('#filterChips');
@@ -337,10 +400,14 @@ function renderCatalog() {
     catalogOutput.innerHTML = '<div class="bento-grid">' + list.map(function(app, idx) {
       var isWeb = app.type === 'web';
       var isReady = app.status === 'ready';
+      var isLocked = isAppLocked(app);
+      var lockMessage = getLockMessage(app);
 
-      var statusBadge = isReady
-        ? '<span class="card-status-badge ready"><span class="card-status-dot"></span>Production ' + (isWeb ? 'v' + app.version : 'v' + app.version) + '</span>'
-        : '<span class="card-status-badge in_preparation"><span class="card-status-dot"></span>' + app.version + '</span>';
+      var statusBadge = isLocked
+        ? '<span class="card-status-badge locked"><span class="card-status-dot"></span>Temporarily locked</span>'
+        : (isReady
+          ? '<span class="card-status-badge ready"><span class="card-status-dot"></span>Production ' + (isWeb ? 'v' + app.version : 'v' + app.version) + '</span>'
+          : '<span class="card-status-badge in_preparation"><span class="card-status-dot"></span>' + app.version + '</span>');
 
       var featurePills = (app.features || []).map(function(f, fi) {
         var cls = fi === 0 ? 'card-pill brand-accent' : (fi === 1 ? 'card-pill amber-accent' : 'card-pill secondary-accent');
@@ -348,7 +415,12 @@ function renderCatalog() {
       }).join('');
 
       var primaryAction = '';
-      if (app.type === 'desktop' && isReady) {
+      if (isLocked) {
+        primaryAction = '<button class="action-btn-primary is-locked" disabled title="' + escapeHtml(lockMessage) + '">' +
+            ICONS.lock +
+            '<span>Locked by administrator</span>' +
+          '</button>';
+      } else if (app.type === 'desktop' && isReady) {
         primaryAction = '<a class="action-btn-primary" href="' + app.downloadUrl + '" download data-app-idx="' + app._index + '" aria-label="Download ' + app.name + '">' +
             ICONS.download +
             '<span>Download .EXE</span>' +
@@ -367,17 +439,18 @@ function renderCatalog() {
           '</button>';
       }
 
-      return '<div class="app-card' + (app.featured ? ' featured-wide' : '') + '" data-app-idx="' + app._index + '">' +
+      return '<div class="app-card' + (app.featured ? ' featured-wide' : '') + (isLocked ? ' is-locked' : '') + '" data-app-idx="' + app._index + '">' +
         '<div class="card-content-wrap">' +
           '<div class="card-top-row">' +
             '<div class="card-app-icon">' + (ICONS[app.icon] || ICONS.shield) + '</div>' +
             statusBadge +
           '</div>' +
           '<div class="card-title-group">' +
-            (isWeb && isReady
+            (isWeb && isReady && !isLocked
               ? '<h3 class="card-title"><a href="' + (app.launchUrl || app.downloadUrl) + '" style="color:inherit; text-decoration:none;" class="card-title-link">' + app.name + ' <span style="font-size:0.75em; opacity:0.6; vertical-align:middle;">↗</span></a></h3>'
               : '<h3 class="card-title">' + app.name + '</h3>') +
             '<div class="card-tagline">' + app.tagline + '</div>' +
+            (isLocked ? '<div class="card-lock-note">' + escapeHtml(lockMessage) + '</div>' : '') +
           '</div>' +
           '<p class="card-description">' + app.description + '</p>' +
           '<div class="card-pills-row">' + featurePills + '</div>' +
@@ -406,12 +479,13 @@ function renderCatalog() {
         '</thead>' +
         '<tbody>' + list.map(function(app) {
           var isReady = app.status === 'ready';
+          var isLocked = isAppLocked(app);
           return '<tr tabindex="0" data-inspect-idx="' + app._index + '">' +
             '<td>' +
               '<div class="table-app-cell">' +
                 '<div class="table-app-icon">' + (ICONS[app.icon] || ICONS.shield) + '</div>' +
                 '<div>' +
-                  '<div class="table-app-name">' + app.name + '</div>' +
+                  '<div class="table-app-name">' + app.name + (isLocked ? ' <span class="table-lock-pill">Locked</span>' : '') + '</div>' +
                   '<div class="table-app-type">' + app.tagline + '</div>' +
                 '</div>' +
               '</div>' +
@@ -422,15 +496,19 @@ function renderCatalog() {
             '<td class="mono">' + app.fileSize + '</td>' +
             '<td>' +
               '<div style="display:flex; gap:6px; align-items:center;">' +
-                (isReady
-                  ? (app.type === 'desktop'
-                      ? '<a class="action-btn-primary" href="' + app.downloadUrl + '" download style="padding:6px 12px; font-size:0.78rem; text-decoration:none;" aria-label="Download ' + app.name + '">' +
-                          ICONS.download + '<span style="margin-left:4px;">Download</span>' +
-                        '</a>'
-                      : '<a class="action-btn-primary" href="' + (app.launchUrl || app.downloadUrl) + '" style="padding:6px 12px; font-size:0.78rem; text-decoration:none;" aria-label="Launch ' + app.name + '">' +
-                          ICONS.launch + '<span style="margin-left:4px;">Launch</span>' +
-                        '</a>')
-                  : '') +
+                (isLocked
+                  ? '<button class="action-btn-primary is-locked" disabled style="padding:6px 12px; font-size:0.78rem; text-decoration:none;">' +
+                      ICONS.lock + '<span style="margin-left:4px;">Locked</span>' +
+                    '</button>'
+                  : (isReady
+                      ? (app.type === 'desktop'
+                          ? '<a class="action-btn-primary" href="' + app.downloadUrl + '" download style="padding:6px 12px; font-size:0.78rem; text-decoration:none;" aria-label="Download ' + app.name + '">' +
+                              ICONS.download + '<span style="margin-left:4px;">Download</span>' +
+                            '</a>'
+                          : '<a class="action-btn-primary" href="' + (app.launchUrl || app.downloadUrl) + '" style="padding:6px 12px; font-size:0.78rem; text-decoration:none;" aria-label="Launch ' + app.name + '">' +
+                              ICONS.launch + '<span style="margin-left:4px;">Launch</span>' +
+                            '</a>')
+                      : '')) +
                 '<button class="action-btn-secondary" data-inspect-idx="' + app._index + '" style="padding:6px 12px; font-size:0.78rem;">' +
                   'Inspect' +
                 '</button>' +
@@ -456,6 +534,7 @@ function renderDrawerPanel(tabName) {
 
   var html = '';
   var isDesktop = app.type === 'desktop';
+  var locked = isAppLocked(app);
 
   if (tabName === 'specs') {
     html = '<dl class="specs-grid">' +
@@ -518,11 +597,22 @@ function renderDrawerPanel(tabName) {
         '</p>' +
       '</div>' +
       '<div style="margin-top:16px;">' +
-        '<a href="' + (app.launchUrl || app.downloadUrl) + '" class="action-btn-primary" style="display:inline-flex; width:100%; justify-content:center; text-decoration:none; padding:12px;">' +
-          ICONS.launch + '<span style="margin-left:6px;">Launch ' + app.name + ' Dashboard</span>' +
-        '</a>' +
+        (locked
+          ? '<div class="action-btn-primary is-locked" aria-disabled="true" style="display:inline-flex; width:100%; justify-content:center; padding:12px;">' +
+              ICONS.lock + '<span style="margin-left:6px;">Locked by administrator</span>' +
+            '</div>'
+          : '<a href="' + (app.launchUrl || app.downloadUrl) + '" class="action-btn-primary" style="display:inline-flex; width:100%; justify-content:center; text-decoration:none; padding:12px;">' +
+              ICONS.launch + '<span style="margin-left:6px;">Launch ' + app.name + ' Dashboard</span>' +
+            '</a>') +
       '</div>';
     }
+  }
+
+  if (locked) {
+    html = '<div class="drawer-lock-notice">' +
+      ICONS.lock +
+      '<div><strong>Temporarily locked</strong><span>' + escapeHtml(getLockMessage(app)) + '</span></div>' +
+    '</div>' + html;
   }
 
   $('#drawerBody').innerHTML = html;
@@ -618,23 +708,33 @@ function initHashDropzone() {
 /* ==========================================================================
    DRAWER CONTROLLER
    ========================================================================== */
-function openDrawer(index) {
-  previousFocusedElement = document.activeElement;
-  activeApp = CATALOG[index];
+function updateDrawerChrome() {
   if (!activeApp) return;
 
   var isDesktop = activeApp.type === 'desktop';
+  var locked = isAppLocked(activeApp);
 
-  $('#drawerAppName').textContent = activeApp.name;
-  $('#drawerAppSub').textContent = (isDesktop ? 'v' + activeApp.version : activeApp.version) + ' • ' + activeApp.fileSize + ' • ' + activeApp.category;
-  $('#drawerIconSlot').innerHTML = ICONS[activeApp.icon] || ICONS.shield;
-
-  renderDrawerPanel('specs');
+  $('#drawerAppSub').textContent =
+    (isDesktop ? 'v' + activeApp.version : activeApp.version) +
+    ' • ' + activeApp.fileSize +
+    ' • ' + activeApp.category +
+    (locked ? ' • LOCKED' : '');
 
   var primaryBtn = $('#drawerPrimaryActionBtn');
   var copyBtn = $('#drawerCopyHashBtn');
 
-  if (isDesktop) {
+  primaryBtn.classList.remove('is-locked');
+  primaryBtn.removeAttribute('aria-disabled');
+
+  if (locked) {
+    primaryBtn.style.display = 'inline-flex';
+    primaryBtn.removeAttribute('href');
+    primaryBtn.removeAttribute('download');
+    primaryBtn.setAttribute('aria-disabled', 'true');
+    primaryBtn.classList.add('is-locked');
+    primaryBtn.innerHTML = ICONS.lock + '<span>Locked by administrator</span>';
+    copyBtn.style.display = 'none';
+  } else if (isDesktop) {
     primaryBtn.style.display = 'inline-flex';
     primaryBtn.href = activeApp.downloadUrl;
     primaryBtn.setAttribute('download', '');
@@ -647,6 +747,17 @@ function openDrawer(index) {
     primaryBtn.innerHTML = ICONS.launch + '<span>Launch ' + activeApp.name + '</span>';
     copyBtn.style.display = 'none';
   }
+}
+
+function openDrawer(index) {
+  previousFocusedElement = document.activeElement;
+  activeApp = CATALOG[index];
+  if (!activeApp) return;
+
+  $('#drawerAppName').textContent = activeApp.name;
+  $('#drawerIconSlot').innerHTML = ICONS[activeApp.icon] || ICONS.shield;
+  updateDrawerChrome();
+  renderDrawerPanel('specs');
 
   $('#hardwareDrawer').classList.add('is-active');
   $('#drawerScrim').classList.add('is-active');
@@ -695,16 +806,18 @@ function renderPaletteResults() {
   // Software entries
   CATALOG.forEach(function(app, idx) {
     if (!q || fuzzyMatch(q, app.name + ' ' + app.tagline + ' ' + app.category)) {
+      var locked = isAppLocked(app);
+
       items.push({
         type: 'app',
         title: app.name,
-        subtitle: app.tagline,
-        badge: app.type === 'desktop' ? 'v' + app.version : 'Web',
-        icon: ICONS[app.icon] || ICONS.shield,
+        subtitle: locked ? getLockMessage(app) : app.tagline,
+        badge: locked ? 'Locked' : (app.type === 'desktop' ? 'v' + app.version : 'Web'),
+        icon: locked ? ICONS.lock : (ICONS[app.icon] || ICONS.shield),
         action: function() { openDrawer(idx); }
       });
 
-      if (app.type === 'desktop' && app.status === 'ready' && app.downloadUrl && app.downloadUrl !== '#') {
+      if (!locked && app.type === 'desktop' && app.status === 'ready' && app.downloadUrl && app.downloadUrl !== '#') {
         items.push({
           type: 'download',
           title: 'Download ' + app.name,
@@ -721,7 +834,7 @@ function renderPaletteResults() {
             playSound('success');
           }
         });
-      } else if (app.type === 'web' && app.status === 'ready' && (app.launchUrl || app.downloadUrl) && (app.launchUrl || app.downloadUrl) !== '#') {
+      } else if (!locked && app.type === 'web' && app.status === 'ready' && (app.launchUrl || app.downloadUrl) && (app.launchUrl || app.downloadUrl) !== '#') {
         items.push({
           type: 'launch',
           title: 'Launch ' + app.name,
@@ -792,8 +905,8 @@ function renderPaletteResults() {
       '<div class="palette-item-left">' +
         '<div class="palette-item-icon">' + item.icon + '</div>' +
         '<div>' +
-          '<div class="palette-item-title">' + item.title + '</div>' +
-          '<div style="font-size:0.76rem; color:var(--text-muted);">' + item.subtitle + '</div>' +
+          '<div class="palette-item-title">' + escapeHtml(item.title) + '</div>' +
+          '<div style="font-size:0.76rem; color:var(--text-muted);">' + escapeHtml(item.subtitle) + '</div>' +
         '</div>' +
       '</div>' +
       '<span class="palette-item-badge">' + item.badge + '</span>' +
@@ -942,7 +1055,7 @@ catalogOutput.addEventListener('click', function(e) {
   var card = e.target.closest('.app-card');
   if (card && !e.target.closest('a')) {
     var app = CATALOG[+card.dataset.appIdx];
-    if (app && app.type === 'web' && (app.launchUrl || app.downloadUrl) && (app.launchUrl || app.downloadUrl) !== '#') {
+    if (app && !isAppLocked(app) && app.type === 'web' && (app.launchUrl || app.downloadUrl) && (app.launchUrl || app.downloadUrl) !== '#') {
       playSound('open');
       window.location.href = app.launchUrl || app.downloadUrl;
     } else {
@@ -980,6 +1093,12 @@ catalogOutput.addEventListener('pointermove', function(e) {
 // Drawer events
 $('#drawerCloseBtn').onclick = closeDrawer;
 $('#drawerScrim').onclick = closeDrawer;
+
+$('#drawerPrimaryActionBtn').addEventListener('click', function(e) {
+  if (this.getAttribute('aria-disabled') === 'true') {
+    e.preventDefault();
+  }
+});
 
 $('#drawerTabs').addEventListener('click', function(e) {
   var tabBtn = e.target.closest('button[data-tab]');
@@ -1169,5 +1288,14 @@ if (typewriterEl) {
 /* Initial Render */
 renderFilterChips();
 renderCatalog();
+
+/* Live control-plane state: lock badges, disabled downloads, drawer notices */
+refreshControlStates();
+setInterval(refreshControlStates, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden) {
+    refreshControlStates();
+  }
+});
 
 })();

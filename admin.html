@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lumeed Control Center — Application Lock</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/images/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script>
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('lumeed-portal-theme') === 'light' ? 'light' : 'dark';
+  } catch (e) {}
+</script>
+</head>
+<body class="admin-page">
+
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-dots"></div>
+  <div class="bg-aurora">
+    <div class="aurora-orb aurora-1"></div>
+    <div class="aurora-orb aurora-2"></div>
+    <div class="aurora-orb aurora-3"></div>
+  </div>
+</div>
+
+<div class="admin-shell">
+
+  <header class="admin-header">
+    <a href="index.html" class="logo-brand" aria-label="Back to Lumeed Central Portal">
+      <div class="logo-badge">
+        <img src="assets/images/logo-mark.png" alt="Lumeed Logo Mark" class="logo-img">
+      </div>
+      <div class="brand-text-wrap">
+        <span class="brand-title">Lumeed</span>
+        <span class="brand-pill-tag">Control</span>
+      </div>
+    </a>
+
+    <div class="admin-header-actions">
+      <span id="sessionEmail" class="admin-session-email"></span>
+      <button type="button" id="signOutBtn" class="action-btn-secondary admin-small-btn" hidden>Sign out</button>
+      <a href="index.html" class="nav-icon-btn admin-back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Portal</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <section id="loginPanel" class="admin-login-card" aria-labelledby="loginTitle">
+      <div class="admin-eyebrow">Restricted access</div>
+      <h1 id="loginTitle">Application Control Center</h1>
+      <p class="admin-lead">Sign in with the Lumeed admin account to lock or unlock desktop applications.</p>
+
+      <form id="loginForm" class="admin-form" novalidate>
+        <label class="admin-field">
+          <span>Admin email</span>
+          <input id="emailInput" type="email" autocomplete="username" spellcheck="false" required>
+        </label>
+
+        <label class="admin-field">
+          <span>Password</span>
+          <input id="passwordInput" type="password" autocomplete="current-password" required>
+        </label>
+
+        <button type="submit" id="loginBtn" class="action-btn-primary admin-submit-btn">Sign in</button>
+      </form>
+
+      <div id="loginError" class="admin-alert admin-alert-error" hidden></div>
+
+      <p class="admin-login-note">
+        This page writes to the <span class="mono">control-app-a4535</span> Firebase project.
+        Only the allowlisted admin account can change the lock state.
+      </p>
+    </section>
+
+    <section id="dashboardPanel" hidden aria-labelledby="dashboardTitle">
+      <div class="admin-page-heading">
+        <div>
+          <div class="admin-eyebrow">Control plane</div>
+          <h1 id="dashboardTitle">Application lock</h1>
+          <p class="admin-lead">
+            Changes are written to Firestore. Running apps update within 5 minutes;
+            apps that launch after the change lock immediately.
+          </p>
+        </div>
+        <button type="button" id="refreshBtn" class="action-btn-secondary">Refresh</button>
+      </div>
+
+      <article class="admin-app-card" aria-labelledby="pcountTitle">
+        <div class="admin-app-head">
+          <div class="admin-app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="20" x="4" y="2" rx="2"/>
+              <line x1="8" x2="16" y1="6" y2="6"/>
+              <line x1="16" x2="16" y1="14" y2="18"/>
+              <path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/>
+              <path d="M12 14h.01"/><path d="M8 14h.01"/>
+              <path d="M12 18h.01"/><path d="M8 18h.01"/>
+            </svg>
+          </div>
+
+          <div class="admin-app-title">
+            <h2 id="pcountTitle">Pcount</h2>
+            <p>Lumeed Document Inventory · Windows x64</p>
+          </div>
+
+          <span id="lockBadge" class="admin-badge is-loading">Loading…</span>
+        </div>
+
+        <dl class="admin-meta">
+          <div>
+            <dt>Last changed</dt>
+            <dd id="updatedAt">—</dd>
+          </div>
+          <div>
+            <dt>Changed by</dt>
+            <dd id="updatedBy">—</dd>
+          </div>
+          <div>
+            <dt>Lock behaviour</dt>
+            <dd>Full block · internet required at launch</dd>
+          </div>
+        </dl>
+
+        <label class="admin-field admin-message-field">
+          <span>Message shown on locked computers</span>
+          <textarea id="messageInput" rows="4" maxlength="500" spellcheck="true"
+                    placeholder="This application has been temporarily locked by Lumeed IT. Please contact the IT department for assistance."></textarea>
+          <small id="messageHint">Leave blank to use the default message.</small>
+        </label>
+
+        <div class="admin-actions">
+          <button type="button" id="lockBtn" class="admin-lock-btn is-lock">Lock Pcount</button>
+          <button type="button" id="saveMessageBtn" class="action-btn-secondary">Save message only</button>
+        </div>
+
+        <div id="actionStatus" class="admin-alert" hidden></div>
+
+        <div class="admin-note">
+          <strong>Before locking:</strong> make sure the computers are running Pcount 1.8.0
+          or later. Older versions do not check the control document yet.
+        </div>
+      </article>
+
+      <p class="admin-footnote">
+        While Pcount is locked, the public portal shows a “Temporarily locked” badge
+        and disables the installer download button.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="admin-footer">
+    <span>Lumeed Control Center</span>
+    <span class="mono">control-app-a4535</span>
+  </footer>
+
+</div>
+
+<script src="assets/js/control-config.js"></script>
+<script src="assets/js/control-plane.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// ==========================================================================
+// LUMEED CONTROL APP — FIRESTORE RULES
+// Project: control-app-a4535
+// Database: (default)
+//
+// This file is the source of truth for the remote application lock.
+// Publish it in:
+//   Firebase Console -> Firestore Database -> Rules -> Publish
+//
+// The desktop apps read the control document without signing in, so reads
+// stay public. Only the allowlisted Firebase Auth admin UID may change it.
+// Never add a catch-all `allow write: if true` rule to this project: that
+// would let any visitor unlock the application.
+// ==========================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.uid in [
+               'PvFF4GqGzLMmfGhqn1U6eFTTsFJ2'
+             ];
+    }
+
+    match /lumeed_app_control/{appId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Everything else is denied by default.
+  }
+}
