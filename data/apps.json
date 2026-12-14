@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-14T03:15:40Z",
+    "last_updated": "2026-12-14T03:16:08Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -243,7 +243,7 @@
         "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.0/Lumeed-Pcount-Setup-1.8.0-x64.exe",
         "asset_name": "Lumeed-Pcount-Setup-1.8.0-x64.exe",
         "sha256": "46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916",
-        "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control  ### New: Remote kill switch - Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes. - Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later. - A locked app shows a full-screen lock and cancels running scans/uploads immediately. - Unlocking restores the app automatically; no reinstall is required.  ### Strict verification - Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access. - While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.  ### Also - Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`. - Installer versioning now follows the project version automatically.  Download **Lumeed-Pcount-Setup-1.8.0-x64.exe** below. \n\n### SHA-256\n 46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916"
+        "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control\n\n### New: Remote kill switch\n- Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes.\n- Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later.\n- A locked app shows a full-screen lock and cancels running scans/uploads immediately.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### Strict verification\n- Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access.\n- While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.\n\n### Also\n- Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`.\n- Installer versioning now follows the project version automatically.\n\nDownload **Lumeed-Pcount-Setup-1.8.0-x64.exe** below.\n\n### SHA-256\n46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916"
       },
       "releases": [
         {
@@ -255,7 +255,7 @@
           "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.0/Lumeed-Pcount-Setup-1.8.0-x64.exe",
           "asset_name": "Lumeed-Pcount-Setup-1.8.0-x64.exe",
           "sha256": "46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916",
-          "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control  ### New: Remote kill switch - Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes. - Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later. - A locked app shows a full-screen lock and cancels running scans/uploads immediately. - Unlocking restores the app automatically; no reinstall is required.  ### Strict verification - Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access. - While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.  ### Also - Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`. - Installer versioning now follows the project version automatically.  Download **Lumeed-Pcount-Setup-1.8.0-x64.exe** below. \n\n### SHA-256\n 46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916"
+          "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control\n\n### New: Remote kill switch\n- Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes.\n- Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later.\n- A locked app shows a full-screen lock and cancels running scans/uploads immediately.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### Strict verification\n- Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access.\n- While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.\n\n### Also\n- Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`.\n- Installer versioning now follows the project version automatically.\n\nDownload **Lumeed-Pcount-Setup-1.8.0-x64.exe** below.\n\n### SHA-256\n46b853a631a41a59befc1812117e05168fa162898d816b969fded161e563b916"
         },
         {
           "version": "v1.7.17",
