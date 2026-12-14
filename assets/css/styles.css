@@ -422,6 +422,19 @@ header {
   height: 16px;
 }
 
+.admin-link-text {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 880px) {
+  .admin-link-text {
+    display: inline;
+  }
+}
+
 /* ==========================================================================
    HERO BANNER — LEFT CONTENT + RIGHT ANIMATED PARALLAX TECH SCENE
    ========================================================================== */
