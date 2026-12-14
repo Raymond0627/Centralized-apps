@@ -24,7 +24,7 @@
       "tagline": "Automated OCR Document Renaming & Date Extraction System",
       "description": "Automated date extraction and intelligent batch PDF renaming engine using high-performance OCR. Features blank page detection, dark-themed PyQt6 review interface, and standardized corporate taxonomy mapping.",
       "repo": "Raymond0627/Automated-System",
-      "asset_name": "LumeedQScan_Setup_1.11.2.exe",
+      "asset_name": "LumeedQScan_Setup_1.11.3.exe",
       "category": "Quality & Inspection",
       "icon": "ocr",
       "platform": "Windows x64",
@@ -37,17 +37,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.11.2",
-        "tag": "v1.11.2",
-        "name": "Lumeed QScan v1.11.2",
-        "published_at": "2026-12-14T05:13:49Z",
+        "version": "v1.11.3",
+        "tag": "v1.11.3",
+        "name": "Lumeed QScan 1.11.3",
+        "published_at": "2026-12-14T08:44:36Z",
         "file_size": "190.2 MB",
-        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.2/LumeedQScan_Setup_1.11.2.exe",
-        "asset_name": "LumeedQScan_Setup_1.11.2.exe",
-        "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
-        "changelog": "## Lumeed QScan v1.11.2 \u2014 In-window lock screen\n\n### Fixes\n- The lock screen now fills **only the QScan content area**. It no longer covers the Windows desktop, taskbar, or other applications.\n- The lock screen follows the QScan window when it is moved or resized.\n- The packaged app is windowed, so launching QScan no longer opens a CMD/console window.\n\n### Includes\n- Remote kill switch with the admin-selected 10-second to 5-minute check interval.\n- Startup update prompt with **Update Now** and **Remind Me Later**.\n- Automatic unlock after the administrator restores access.\n\n### SHA-256\nb1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb"
+        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.3/LumeedQScan_Setup_1.11.3.exe",
+        "asset_name": "LumeedQScan_Setup_1.11.3.exe",
+        "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
+        "changelog": "## Lumeed QScan 1.11.3 \u2014 Monthly Scan Summary\n\n### New\n- Beautiful **Monthly Scan Summary** card on the Dashboard.\n- Groups PDFs by the original file's **Windows Date modified** \u2014 the same date shown in Explorer.\n- Documents appear immediately after **Scan Folder**; page counts fill in after **Run Pipeline**.\n- Month / Documents / Pages / Volume columns, totals, and **Export CSV**.\n\n### New setting\n- **Use Windows Date modified as document date** in Settings \u2192 Output Structure & Filename Format.\n- Keeps the `YYYYMM####_###_COMPANY.pdf` naming pattern.\n- Skips OCR date guessing when enabled, while blank-page, company, and QC processing stay unchanged.\n\n### Performance\n- File timestamps are captured once during scan, before output copies change them.\n- Monthly totals are aggregated once at the end of the pipeline instead of updating the UI per document.\n- Resumed or limited runs merge page counts into the existing scan snapshot, so documents are never dropped.\n\n### Install\nDownload **LumeedQScan_Setup_1.11.3.exe** below. It installs over 1.11.x and keeps your settings.\n\n### SHA-256\n`fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890`\n\n216 tests passing."
       },
       "releases": [
+        {
+          "version": "v1.11.3",
+          "tag": "v1.11.3",
+          "name": "Lumeed QScan 1.11.3",
+          "published_at": "2026-12-14T08:44:36Z",
+          "file_size": "190.2 MB",
+          "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.3/LumeedQScan_Setup_1.11.3.exe",
+          "asset_name": "LumeedQScan_Setup_1.11.3.exe",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
+          "changelog": "## Lumeed QScan 1.11.3 \u2014 Monthly Scan Summary\n\n### New\n- Beautiful **Monthly Scan Summary** card on the Dashboard.\n- Groups PDFs by the original file's **Windows Date modified** \u2014 the same date shown in Explorer.\n- Documents appear immediately after **Scan Folder**; page counts fill in after **Run Pipeline**.\n- Month / Documents / Pages / Volume columns, totals, and **Export CSV**.\n\n### New setting\n- **Use Windows Date modified as document date** in Settings \u2192 Output Structure & Filename Format.\n- Keeps the `YYYYMM####_###_COMPANY.pdf` naming pattern.\n- Skips OCR date guessing when enabled, while blank-page, company, and QC processing stay unchanged.\n\n### Performance\n- File timestamps are captured once during scan, before output copies change them.\n- Monthly totals are aggregated once at the end of the pipeline instead of updating the UI per document.\n- Resumed or limited runs merge page counts into the existing scan snapshot, so documents are never dropped.\n\n### Install\nDownload **LumeedQScan_Setup_1.11.3.exe** below. It installs over 1.11.x and keeps your settings.\n\n### SHA-256\n`fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890`\n\n216 tests passing."
+        },
         {
           "version": "v1.11.2",
           "tag": "v1.11.2",
