@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-14T07:33:55Z",
+    "last_updated": "2026-12-14T08:46:01Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -100,7 +100,7 @@
           "file_size": "190.1 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.10.2/LumeedQScan_Setup_1.10.2.exe",
           "asset_name": "LumeedQScan_Setup_1.10.2.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## New: in-app update indicator\n\n- Added a minimal update icon in the Dashboard header, next to the IDLE status pill.\n- **Dark/black** when up to date.\n- **Red** when a newer version is available.\n- Hover shows the version, e.g. `Update v1.10.3 available \u2014 click to install`.\n- Click the red icon to open the download/install dialog.\n- Click the dark icon to check again; the status bar confirms you are up to date.\n- The old automatic update popup on startup is replaced by this icon.\n- **Settings \u2192 Check for Updates** now syncs the same indicator.\n\n## Also included\n\n- All 1.10.1 page-validation speed fixes: rotate/blank updates only the edited page, with no white flash and lightweight undo.\n- 199 automated tests pass.\n\n## Install\n\nDownload `LumeedQScan_Setup_1.10.2.exe` and run it. Existing settings, sessions and output folders are preserved."
         },
         {
@@ -111,7 +111,7 @@
           "file_size": "190.1 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.10.1/LumeedQScan_Setup_1.10.1.exe",
           "asset_name": "LumeedQScan_Setup_1.10.1.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## Faster page validation\n\n- **Rotate, Flip, Enhance** now refresh only the edited page instead of rebuilding the entire document preview. The white gap/freeze is gone.\n- **Mark as Blank / Remove Mark** no longer re-renders the PDF or the preview. Only the affected page is updated, including its BLANK badge and border.\n- **Undo** for rotation and blank marks is now lightweight and no longer serializes the whole PDF.\n- Page image caching is per-page, and full rebuilds (delete/insert/sort) reuse cached pages so they no longer flash white.\n\nTypical result on a 17-page document:\n- Rotate page: ~3 seconds \u2192 **under 200 ms**\n- Mark blank: ~3 seconds \u2192 **around 100 ms**\n\n## Notes\n\n- 197 automated tests pass.\n- This is the update for PCs still on 1.10.0 that still show the slow full-preview refresh.\n- Existing settings, sessions and output folders are preserved.\n\n## Install\n\nDownload `LumeedQScan_Setup_1.10.1.exe` and run it. The app will also offer this update automatically on next launch."
         },
         {
@@ -122,7 +122,7 @@
           "file_size": "190.1 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.10.0/LumeedQScan_Setup_1.10.0.exe",
           "asset_name": "LumeedQScan_Setup_1.10.0.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## New: one Leverage setting\n\n- Replaced the two **Review Window** and **Refill At** controls with a single **Leverage** setting.\n- Leverage range: **20 to 100 documents** (default 50).\n- Refill is now fixed at **10 documents**.\n\n### How it works\n\n- Choose Leverage = **20**: processing pauses when 20 documents are waiting in the Review tab, then resumes when the queue drops to 10 and refills back to 20.\n- Choose Leverage = **30**: the same cycle pauses at 30 and refills at 10 back up to 30.\n- This repeats until the whole folder is processed.\n\n### Saves and applies automatically\n\n- Changing Leverage saves immediately \u2014 no need to click **Save Settings**.\n- The new value applies **live during an active scan**:\n  - Increase it to let processing continue/refill sooner.\n  - Decrease it to pause sooner; normal refill still happens at 10.\n- Existing configs are migrated: values below 20 become 20, values above 100 become 100.\n\n## Also included\n\n- All 1.9.9 fixes: per-document stall watchdog, faster date-off OCR, and live page progress.\n- 195 automated tests pass.\n\n## Install\n\nDownload `LumeedQScan_Setup_1.10.0.exe` and run it. Existing configurations, sessions and output folders are preserved."
         },
         {
@@ -133,7 +133,7 @@
           "file_size": "190.1 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.9/LumeedQScan_Setup_1.9.9.exe",
           "asset_name": "LumeedQScan_Setup_1.9.9.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## Single-document stall fix\n\n- A document that stops making progress now times out after **5 minutes of no activity** and is marked as an error in the Activity Stream instead of freezing the whole folder. The remaining PDFs continue processing immediately.\n- This covers stuck network copies, unreadable/corrupt PDFs, and OCR that never returns.\n- The Activity Stream shows the skipped file, for example:\n  `[ERROR] 0002_025_REPD_part_004.pdf: no progress for 300s - skipped. Check the file or network share.`\n\n## Much faster scanned documents\n\n- When **Document date in filename** is off (the default), OCR text is now collected for the first few pages only instead of every page. This was the main reason single scanned parts took minutes. Blank-page detection still runs on every page.\n- A 90-part scanned folder that previously showed an ~80-minute ETA now processes substantially faster.\n- The live status bar now shows `filename - page x/y` while a document is being scanned, instead of only `Processing x/y (working...)`.\n\n## Review window (from 1.9.8)\n\n- The review window is scoped to the current scan; documents left over from a previous folder/session can no longer block a small 2-6 PDF run.\n- Paused runs expose **Start New Run** to cancel and switch folders.\n- Old/cancelled runs can no longer inject documents into a new run.\n\n## Notes\n\n- If a document is skipped by the watchdog, it still appears in the run results as an error. Fix/replace the file and use Resume or a new Run to retry it.\n- 187 automated tests pass.\n\n## Install\n\nDownload `LumeedQScan_Setup_1.9.9.exe` and run it. Existing configurations, sessions and output folders are preserved."
         },
         {
@@ -144,7 +144,7 @@
           "file_size": "190.1 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.7/LumeedQScan_Setup_1.9.7.exe",
           "asset_name": "LumeedQScan_Setup_1.9.7.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## Review Window\n\n- PDFs are now processed in a rolling window of 50 documents instead of submitting an entire folder at once.\n- Processing pauses at 50 pending reviews and automatically refills when the review queue drops to 10.\n- The window spans the whole scan as a single global queue, so large batches no longer flood the review tab.\n- New Settings controls: \"Review Window\" (1-500, default 50) and \"Refill At\" (0-499, default 10).\n\n## Performance\n\n- Debounced page-index writes (800 ms) and session saves (2000 ms) to cut disk churn.\n- Capped stored OCR text per document at 20,000 characters in session snapshots.\n- Review cards render incrementally instead of rebuilding the whole list.\n- Slower, smoother auto-refresh (300 ms debounce) to reduce UI stalls.\n\n## Fixes\n\n- Session restore and index persistence remain intact across the new backpressure flow."
         },
         {
@@ -155,7 +155,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.6/LumeedQScan_Setup_1.9.6.exe",
           "asset_name": "LumeedQScan_Setup_1.9.6.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "### Release 1.9.6 - System & Performance Optimizations\n\n#### Key Improvements:\n- **In-Memory File Hash Cache**:\n  - Eliminates repeated full-file disk reads and SHA-256 calculations when loading and navigating document pages.\n  - Disk I/O dropped to 0 on subsequent page views and cache checks.\n- **Lazy Output Folder Scanning**:\n  - Removed eager background output folder crawling at startup. Scans now only initiate on-demand when switching to the Reviewed tab or completing pipeline tasks.\n- **Preview Pixmap LRU Cache**:\n  - Caches rendered PDF page pixmaps in memory. Scrolling up and down through document pages is now instantaneous (0ms CPU re-rasterization).\n- **Non-Blocking Preview Candidate Extraction**:\n  - Digital text extraction runs instantly without triggering synchronous full-page pytesseract scans on the UI thread.\n- **Fast Card List Updates**:\n  - UI updates are batched with layout suppression, eliminating visual stutter and speeding up card refreshes.\n- **Digital Fast-Path for Blank Page Checks**:\n  - Skips full raster image generation and OpenCV ink calculations on pages with confirmed digital text.\n- **Scroll Stability Improvements**:\n  - Page placeholders maintain dimensional stability when distant pixmaps are released, eliminating preview jumping."
         },
         {
@@ -166,7 +166,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.5/LumeedQScan_Setup_1.9.5.exe",
           "asset_name": "LumeedQScan_Setup_1.9.5.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "### Release 1.9.5\n\n#### New Features & Bug Fixes:\n- **Full In-App Automatic Updater**:\n  - Automatically queries GitHub for releases on startup and notifies the user with release notes.\n  - One-click 'Update Now' downloads the installer with real-time progress, updates files, and restarts the app.\n  - Added 'Check for Updates' button in Settings tab.\n- **Fixed Page Sorting Drag-and-Drop**:\n  - Restored missing mouse drag & drop event handlers on preview labels.\n  - Improved drop target snapping for responsive reordering.\n- **Auto-Capitalized Output Filenames**:\n  - Added setting to auto-capitalize all PDF output filenames."
         },
         {
@@ -177,7 +177,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.4/LumeedQScan_Setup_1.9.4.exe",
           "asset_name": "LumeedQScan_Setup_1.9.4.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "### Release 1.9.4\n\n#### Fixes & Improvements:\n- **Clean Transparent PDF Page Preview**:\n  - Removed all colored bounding box rectangle fills, borders, and badge tags that covered overlapping text.\n  - Document text renders 100% naturally while maintaining click-to-fill detection in the background.\n- **Nearest Roster Company Resolution on Click**:\n  - Clicking any company text on the page automatically fuzzy-matches against the official company roster.\n  - If a match is found (>= 70%), it auto-fills the clean official roster company name, resolving faded text, missing characters, or OCR typos.\n  - If no roster entry matches, it falls back to filling the raw OCR text.\n- **Accurate Page Sorting Reordering**:\n  - Fixed the drag-and-drop page sort calculation so reordering pages forward or backward drops into the exact target position shown by the indicator."
         },
         {
@@ -188,7 +188,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.3/LumeedQScan_Setup_1.9.3.exe",
           "asset_name": "LumeedQScan_Setup_1.9.3.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "### Release 1.9.3\n\n#### Fixes & Improvements:\n- **Comprehensive Progression & Position Retention Across All Tabs**:\n  - **Pending & Auto-Confirmed**: Fixed saving/confirming (confirm_date) jumping back to File 1. The cursor and preview now smoothly advance to the next document in sequence without losing position.\n  - **Reviewed Tab**: Fixed output tree reloading and collapsing on saves, renames, and duplicates. The tree now retains its expanded state, stays on the active/renamed file, and preserves scrollbar position.\n  - **Non-Disruptive Scans**: Background output folder rescans no longer wipe out the tree with a placeholder."
         },
         {
@@ -199,7 +199,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.2/LumeedQScan_Setup_1.9.2.exe",
           "asset_name": "LumeedQScan_Setup_1.9.2.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "### Release 1.9.2\n\n#### New Features & Improvements:\n- **Interactive OCR Company Name Selection**:\n  - Highlights detected possible company names directly on PDF preview pages with color-coded confidence badges (1 to 4).\n  - Clicking any highlighted badge fills the company name automatically.\n  - Clicking any unhighlighted text line extracts and auto-fills the company name without typing.\n  - Number hotkeys (1-4) to select candidate badges, Enter to confirm, and Ctrl+Z to undo.\n  - Disk-backed OCR caching and fast digital-first extraction.\n- **Scroll & Selection Position Retention**:\n  - Preserves exact scroll position and active selection across saves, edits, and rescans in both Pending/Auto-Confirmed and Reviewed tabs.\n  - Fixes losing track of files in large (10,000+) document sets after saving in 'Organize Pages' or editing."
         },
         {
@@ -210,7 +210,7 @@
           "file_size": "190.0 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.1/LumeedQScan_Setup_1.9.1.exe",
           "asset_name": "LumeedQScan_Setup_1.9.1.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## What's new in 1.9.1\n\n### No more duplicate work when Output already exists\n\nFresh **Run Pipeline** now checks the Input folder against the existing Output\nfolder first. It reports how many PDFs are already processed and asks whether to:\n\n- process only the remaining PDFs,\n- reprocess everything, or\n- cancel.\n\nThis means closing or dismissing the **Restore Session** prompt no longer causes\nalready-processed files to be scanned and written again.\n\n### Find remaining files (new tool)\n\n`find_remaining.py` compares renamed/QC-ed output against the original input.\nIt matches by saved session, SHA-256 manifest, page text, and page-image\nfingerprints, so scans with no text layer and documents with deleted pages still\nmatch correctly.\n\n```bat\npython find_remaining.py --input \"D:\\BOX\" --output \"D:\\BOX output\"\n```\n\nIt writes `resume_reports/remaining_pdfs.csv`, `remaining_pdfs.txt`, and\n`output_files.csv`, and can stage only the remaining PDFs with `--stage`.\n\n### Rename manifest\n\nEvery finalized document now appends a row to\n`<output folder>/rename_manifest.csv` with the original path, original SHA-256,\nand final output path. Future comparisons are exact even if output files are\nrenamed or moved.\n\n### Other improvements\n\n- Resume interrupted scans from the saved session plan.\n- Page-image matching handles QC page deletions and re-saved PDFs.\n- Stability fixes for duplicate handling, crop mapping, large documents, and\n  interrupted pipelines.\n\n**Full changelog:** https://github.com/Raymond0627/Automated-System/compare/v1.9.0...v1.9.1"
         },
         {
@@ -221,7 +221,7 @@
           "file_size": "189.9 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.9.0/LumeedQScan_Setup_1.9.0.exe",
           "asset_name": "LumeedQScan_Setup_1.9.0.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## What's new in 1.9.0\n\n### New: \"Document date in filename\" setting (Settings tab)\n\nUntick it and output names drop the date prefix:\n\n- Before: `2021010047_003_CLARK DEVELOPMENT CORPORATION.pdf`\n- After: `0047_003_CLARK DEVELOPMENT CORPORATION.pdf`\n\nThe pattern and example in the Output Structure & Filename Format card update live as you toggle it.\n\n### Faster processing when the date is off\n\nThe date scan (date candidates, control-anchor search, routing-slip date, confidence scoring, early exit) is skipped. Blank-page detection and the OCR text used for company matching still run, so blank removal and company accuracy are unchanged.\n\n### Review changes\n\n- The document date corrector (Date / month / year) is hidden in the Review tab while the setting is off \u2014 Company, OK, OCR and CONFIRM ALL stay.\n- Auto-confirm now uses company confidence + QC only; documents with weak company names still go to Review.\n- Rename-from-Reviewed accepts both filename formats and rebuilds in the selected one, so legacy dated files can be converted to dateless names.\n\n### Defaults\n\nThe shipped defaults now match the reference configuration \u2014 fresh installs start with the Document date setting **off**. Flip the tickbox on any time to return to `YYYYMM####_###_COMPANY.pdf`.\n\n### Fixes\n\n- Flat-folder sequence numbering now counts dateless names (no more restarting at 0001).\n- Undated confirmed documents are written to `passed_index.json`.\n- A dateless filename is never misread as a date in the Reviewed list.\n\n**Full changelog:** https://github.com/Raymond0627/Automated-System/compare/v1.8.4...v1.9.0"
         },
         {
@@ -232,7 +232,7 @@
           "file_size": "189.9 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.8.4/LumeedQScan_Setup_1.8.4.exe",
           "asset_name": "LumeedQScan_Setup_1.8.4.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## Lumeed QScan 1.8.4\n\n### New features\n- **Organize Pages** - open two documents from the same Review tab side by side and drag/reorder pages between them, with a single in-dialog Undo and direct file save on the Reviewed tab.\n- **Merge with...** - right-click a document, pick another, and merge its pages into the first (the right-clicked document keeps its name).\n- **Multi-source company resolver** - resolves company names from letterheads, signatures, a roster gazetteer, and folder hints (not just case captions), with a configurable \"Company Confidence\" gate in Settings.\n- **Automatic roster learning** - confirming a document now auto-adds the company to the roster and remembers folder/letterhead hints.\n\n### Fixes\n- Fixed a crash when dragging pages in the Organize window.\n- The Reviewed date corrector now shows month abbreviations (01 Jan, 02 Feb, ...).\n\n### Downloads\n- `LumeedQScan_Setup_1.8.4.exe`: Windows installer with embedded Tesseract OCR."
         },
         {
@@ -243,7 +243,7 @@
           "file_size": "189.8 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.8.3/LumeedQScan_Setup_1.8.3.exe",
           "asset_name": "LumeedQScan_Setup_1.8.3.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "## Lumeed QScan 1.8.3\n\n### Improvements & Updates\n- **Real-time Reviewed Counter:** Number on the Reviewed tab now updates immediately upon hitting Enter, OK, or Confirm All.\n- **Background Output Scan:** Output directory is automatically scanned in the background on launch and after scan runs.\n- **Streamlined Processing:** Removed flagged folder staging and disabled rename_log.csv generation.\n- **Updated Default Configuration:** Bundled full 348-company roster and preconfigured default settings (flat layout, division 155, 2 worker threads).\n\n### Downloads\n- LumeedQScan_Setup_1.8.3.exe: Windows installer with embedded Tesseract OCR and preconfigured defaults."
         },
         {
@@ -254,7 +254,7 @@
           "file_size": "189.8 MB",
           "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.8.2/LumeedQScan_Setup_1.8.2.exe",
           "asset_name": "LumeedQScan_Setup_1.8.2.exe",
-          "sha256": "b1179a27f58f432dcffd2b8a870589433dee652042128f9d471964be881e2ffb",
+          "sha256": "fe1ea999fa775bc6990d347246a62e9b3de525efc3f0c13e6890c9b8aeccc890",
           "changelog": "Lumeed QScan v1.8.2 - PDF auto-rename and OCR pipeline with modern desktop UI.\n\nDirect download: link will be available below after upload."
         }
       ]
