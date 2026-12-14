@@ -234,11 +234,11 @@ The portal includes an admin-only kill switch for the desktop applications
   }
   ```
 
-- Pcount 1.8.1+ and QScan 1.11.1+ read their document at launch and then at the
+- Pcount 1.8.1+ and QScan 1.11.2+ read their document at launch and then at the
   check interval selected in the admin page (10 seconds to 5 minutes; default
-  **15 seconds**). A locked response replaces the app with a full-window lock
-  and cancels running scans/uploads (Pcount) or the pipeline (QScan). Apps that
-  launch after the change lock immediately.
+  **15 seconds**). A locked response replaces the app content with a full-window
+  lock and cancels running scans/uploads (Pcount) or the pipeline (QScan). Apps
+  that launch after the change lock immediately.
 - A running app tolerates up to five minutes of continuous failed checks before
   it blocks, so a brief network drop does not stop an active session.
 - The public catalog reads the same documents and shows a **Temporarily
@@ -271,7 +271,7 @@ The portal includes an admin-only kill switch for the desktop applications
 4. Running apps react within the selected interval; apps that launch afterwards
    react immediately.
 
-> Only Pcount 1.8.1+ and QScan 1.11.1+ read the interval setting and support
+> Only Pcount 1.8.1+ and QScan 1.11.2+ read the interval setting and support
 > fast locking. Older installs must update once before the switch can affect
 > them.
 
