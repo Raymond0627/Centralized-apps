@@ -66,6 +66,16 @@
     return !!(fields && fields[name] && fields[name].booleanValue);
   }
 
+  function readInt(fields, name) {
+    if (!fields || !fields[name]) {
+      return null;
+    }
+
+    var raw = fields[name].integerValue;
+    var value = typeof raw === 'number' ? raw : parseInt(raw, 10);
+    return isNaN(value) ? null : value;
+  }
+
   function parseDocument(doc) {
     var fields = doc && doc.fields ? doc.fields : {};
     var name = doc && doc.name ? doc.name : '';
@@ -75,6 +85,7 @@
       id: id,
       locked: readBool(fields, 'locked'),
       message: readString(fields, 'message'),
+      pollSeconds: readInt(fields, 'pollSeconds'),
       updatedAt: readTimestamp(fields, 'updatedAt'),
       updatedBy: readString(fields, 'updatedBy')
     };
@@ -258,9 +269,16 @@
       return Promise.reject(new Error('Sign in to change the lock state.'));
     }
 
+    var pollSeconds = parseInt(changes.pollSeconds, 10);
+    if (isNaN(pollSeconds)) {
+      pollSeconds = 15;
+    }
+    pollSeconds = Math.max(10, Math.min(300, pollSeconds));
+
     var fields = {
       locked: { booleanValue: !!changes.locked },
       message: { stringValue: changes.message || '' },
+      pollSeconds: { integerValue: String(pollSeconds) },
       updatedAt: { timestampValue: new Date().toISOString() },
       updatedBy: { stringValue: session.email || '' }
     };
@@ -268,6 +286,7 @@
     var mask = [
       'updateMask.fieldPaths=locked',
       'updateMask.fieldPaths=message',
+      'updateMask.fieldPaths=pollSeconds',
       'updateMask.fieldPaths=updatedAt',
       'updateMask.fieldPaths=updatedBy'
     ].join('&');

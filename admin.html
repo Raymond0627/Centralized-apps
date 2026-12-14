@@ -91,8 +91,8 @@
           <div class="admin-eyebrow">Control plane</div>
           <h1 id="dashboardTitle">Application lock</h1>
           <p class="admin-lead">
-            Changes are written to Firestore. Running apps update within 5 minutes;
-            apps that launch after the change lock immediately.
+            Changes are written to Firestore. Choose how often running apps check in;
+            apps that launch after a change react immediately.
           </p>
         </div>
         <button type="button" id="refreshBtn" class="action-btn-secondary">Refresh</button>
@@ -141,16 +141,28 @@
           <small id="messageHint">Leave blank to use the default message.</small>
         </label>
 
+        <label class="admin-field admin-poll-field">
+          <span>Running app check interval</span>
+          <select id="pollSecondsInput">
+            <option value="10">10 seconds — fastest</option>
+            <option value="15" selected>15 seconds — recommended</option>
+            <option value="30">30 seconds</option>
+            <option value="60">1 minute</option>
+            <option value="300">5 minutes — fewest reads</option>
+          </select>
+          <small>Lock takes effect within this interval. Lower is faster but uses more Firestore reads.</small>
+        </label>
+
         <div class="admin-actions">
           <button type="button" id="lockBtn" class="admin-lock-btn is-lock">Lock Pcount</button>
-          <button type="button" id="saveMessageBtn" class="action-btn-secondary">Save message only</button>
+          <button type="button" id="saveMessageBtn" class="action-btn-secondary">Save settings</button>
         </div>
 
         <div id="actionStatus" class="admin-alert" hidden></div>
 
         <div class="admin-note">
-          <strong>Before locking:</strong> make sure the computers are running Pcount 1.8.0
-          or later. Older versions do not check the control document yet.
+          <strong>Before locking:</strong> make sure the computers are running Pcount 1.8.1
+          or later. Older versions do not support the fast check interval yet.
         </div>
       </article>
 

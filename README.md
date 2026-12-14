@@ -225,16 +225,20 @@ dataset and its open rules are untouched.
   ```
   lumeed_app_control/pcount
   {
-    locked:    true,
-    message:   "Shown on the locked computer",
-    updatedAt: "2026-12-14T...",
-    updatedBy: "admin@example.com"
+    locked:      true,
+    message:     "Shown on the locked computer",
+    pollSeconds: 15,
+    updatedAt:   "2026-12-14T...",
+    updatedBy:   "admin@example.com"
   }
   ```
 
-- Pcount 1.8.0+ reads the document at launch and every 5 minutes over the
-  Firestore REST API. A locked response replaces the app with a full-screen
-  lock and cancels running scans/uploads.
+- Pcount 1.8.1+ reads the document at launch and then at the check interval
+  selected in the admin page (10 seconds to 5 minutes; default **15 seconds**).
+  A locked response replaces the app with a full-screen lock and cancels
+  running scans/uploads. Apps that launch after the change lock immediately.
+- A running app tolerates up to five minutes of continuous failed checks before
+  it blocks, so a brief network drop does not stop an active session.
 - The public catalog reads the same document and shows a **Temporarily
   locked** badge while disabling the installer download button.
 - The document is world-readable (the desktop apps have no login) and writable
@@ -256,11 +260,14 @@ dataset and its open rules are untouched.
 ### Using the lock
 
 1. Open `admin.html` on the deployed portal and sign in.
-2. Edit the message, then click **Lock Pcount** or **Unlock Pcount**.
-3. Running apps react within 5 minutes; apps that launch afterwards react
-   immediately.
+2. Choose the **Running app check interval** (10 seconds is the fastest,
+   default 15 seconds).
+3. Edit the message, then click **Lock Pcount** or **Unlock Pcount**.
+4. Running apps react within the selected interval; apps that launch afterwards
+   react immediately.
 
-> Only Pcount 1.8.0 or later checks the control document. Older installs must
+> Only Pcount 1.8.1 or later reads the interval setting and supports fast
+> locking. Pcount 1.8.0 still checks every five minutes; older installs must
 > update once before the switch can affect them.
 
 ---

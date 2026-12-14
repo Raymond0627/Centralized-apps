@@ -17,6 +17,7 @@
   var loading = false;
   var stateLoaded = false;
   var messageDirty = false;
+  var pollDirty = false;
 
   var els = {};
 
@@ -30,12 +31,28 @@
       message = '';
     }
 
+    var pollSeconds = state && typeof state.pollSeconds === 'number'
+      ? state.pollSeconds
+      : 15;
+    if (pollSeconds < 10 || pollSeconds > 300) {
+      pollSeconds = 15;
+    }
+
     return {
       locked: !!(state && state.locked),
       message: message,
+      pollSeconds: pollSeconds,
       updatedAt: state && state.updatedAt ? state.updatedAt : '',
       updatedBy: state && state.updatedBy ? state.updatedBy : ''
     };
+  }
+
+  function formatInterval(seconds) {
+    if (seconds >= 60) {
+      var minutes = seconds / 60;
+      return minutes === 1 ? '1 minute' : minutes + ' minutes';
+    }
+    return seconds + ' seconds';
   }
 
   function formatDate(value) {
@@ -88,6 +105,11 @@
       els.messageInput.value = current.message || '';
     }
     els.messageInput.placeholder = DEFAULT_MESSAGE;
+
+    var pollSeconds = current.pollSeconds || 15;
+    if (!pollDirty) {
+      els.pollSecondsInput.value = String(pollSeconds);
+    }
   }
 
   function setBusy(value) {
@@ -99,6 +121,7 @@
     var disabled = busy || loading || !stateLoaded;
     els.lockBtn.disabled = disabled;
     els.saveMessageBtn.disabled = disabled;
+    els.pollSecondsInput.disabled = disabled;
     els.refreshBtn.disabled = busy;
   }
 
@@ -173,6 +196,7 @@
       : '';
     els.signOutBtn.hidden = !session;
     messageDirty = false;
+    pollDirty = false;
     loadState(true);
   }
 
@@ -203,15 +227,21 @@
 
     var message = els.messageInput.value.trim();
     var currentLocked = !!current.locked;
+    var pollSeconds = parseInt(els.pollSecondsInput.value, 10);
+    if (isNaN(pollSeconds)) {
+      pollSeconds = 15;
+    }
+    pollSeconds = Math.max(10, Math.min(300, pollSeconds));
+    var intervalText = formatInterval(pollSeconds);
 
     if (nextLocked !== currentLocked) {
       var prompt = nextLocked
         ? 'Lock Pcount on ALL computers?\n\n' +
-          'Running apps will stop within 5 minutes. Apps that launch after the change ' +
-          'will be blocked immediately.'
+          'Running apps will lock within ' + intervalText + '. Apps that launch after ' +
+          'the change will be blocked immediately.'
         : 'Unlock Pcount on ALL computers?\n\n' +
-          'Running apps will recover within 5 minutes. Apps that launch after the change ' +
-          'will work immediately.';
+          'Running apps will recover within ' + intervalText + '. Apps that launch after ' +
+          'the change will work immediately.';
 
       if (!window.confirm(prompt)) {
         return;
@@ -225,16 +255,18 @@
     ensureSession().then(function (activeSession) {
       return control.updateControl(APP_ID, {
         locked: nextLocked,
-        message: message
+        message: message,
+        pollSeconds: pollSeconds
       }, activeSession);
     }).then(function (state) {
       current = normalizeState(state);
       messageDirty = false;
+      pollDirty = false;
       renderState();
       setActionStatus(
         nextLocked
-          ? 'Locked. Running apps will stop within 5 minutes; new launches are blocked immediately.'
-          : 'Unlocked. Running apps will recover within 5 minutes; new launches work immediately.',
+          ? 'Locked. Running apps will lock within ' + intervalText + '; new launches are blocked immediately.'
+          : 'Unlocked. Running apps will recover within ' + intervalText + '; new launches work immediately.',
         'success'
       );
     }).catch(function (error) {
@@ -297,7 +329,9 @@
     session = null;
     current = normalizeState(null);
     messageDirty = false;
+    pollDirty = false;
     els.messageInput.value = '';
+    els.pollSecondsInput.value = '15';
     renderState();
     showLogin();
   }
@@ -318,6 +352,7 @@
       updatedAt: $('updatedAt'),
       updatedBy: $('updatedBy'),
       messageInput: $('messageInput'),
+      pollSecondsInput: $('pollSecondsInput'),
       lockBtn: $('lockBtn'),
       saveMessageBtn: $('saveMessageBtn'),
       actionStatus: $('actionStatus')
@@ -349,6 +384,9 @@
     });
     els.messageInput.addEventListener('input', function () {
       messageDirty = true;
+    });
+    els.pollSecondsInput.addEventListener('change', function () {
+      pollDirty = true;
     });
 
     setInterval(function () {

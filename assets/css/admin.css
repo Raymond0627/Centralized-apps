@@ -108,7 +108,8 @@
 }
 
 .admin-field input,
-.admin-field textarea {
+.admin-field textarea,
+.admin-field select {
   width: 100%;
   padding: 11px 13px;
   font: inherit;
@@ -122,6 +123,10 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.admin-field select {
+  cursor: pointer;
+}
+
 .admin-field textarea {
   resize: vertical;
   min-height: 104px;
@@ -129,7 +134,8 @@
 }
 
 .admin-field input:focus,
-.admin-field textarea:focus {
+.admin-field textarea:focus,
+.admin-field select:focus {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px var(--brand-glow);
 }
