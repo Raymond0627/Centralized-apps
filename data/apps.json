@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-14T05:03:03Z",
+    "last_updated": "2026-12-14T05:04:39Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -24,7 +24,7 @@
       "tagline": "Automated OCR Document Renaming & Date Extraction System",
       "description": "Automated date extraction and intelligent batch PDF renaming engine using high-performance OCR. Features blank page detection, dark-themed PyQt6 review interface, and standardized corporate taxonomy mapping.",
       "repo": "Raymond0627/Automated-System",
-      "asset_name": "LumeedQScan_Setup_1.11.0.exe",
+      "asset_name": "LumeedQScan_Setup_1.11.1.exe",
       "category": "Quality & Inspection",
       "icon": "ocr",
       "platform": "Windows x64",
@@ -37,17 +37,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.11.0",
-        "tag": "v1.11.0",
-        "name": "Lumeed QScan v1.11.0",
-        "published_at": "2026-12-14T04:39:23Z",
+        "version": "v1.11.1",
+        "tag": "v1.11.1",
+        "name": "Lumeed QScan v1.11.1",
+        "published_at": "2026-12-14T05:04:23Z",
         "file_size": "190.2 MB",
-        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.0/LumeedQScan_Setup_1.11.0.exe",
-        "asset_name": "LumeedQScan_Setup_1.11.0.exe",
-        "sha256": "92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a",
-        "changelog": "## Lumeed QScan v1.11.0 \u2014 Remote Access Control & Update Notifications\n\n### New: Remote kill switch\n- QScan verifies its access status with the Lumeed Control service at launch and at the admin-selected interval (10 seconds to 5 minutes; default **15 seconds**).\n- Locking QScan from the Lumeed Central Portal blocks every installed PC running 1.11.0 or later.\n- The lock screen cancels a running pipeline/scan and disables all tabs.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### New: Automatic update notification\n- When a newer release is available, QScan now shows the update dialog at startup, with **Update Now** and **Remind Me Later**.\n- Remind Me Later postpones that exact version for 24 hours; the red update indicator stays available for a manual check.\n- Settings \u2192 Check for Updates remains available.\n\n### Also\n- Access diagnostics are written to %APPDATA%\\LumeedQScan\\access.log.\n- Installer versioning now matches the app version.\n\n### SHA-256\n92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a"
+        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.1/LumeedQScan_Setup_1.11.1.exe",
+        "asset_name": "LumeedQScan_Setup_1.11.1.exe",
+        "sha256": "49221dec2326d5be288817c8b236691b2dfc6a161dcef68b5e3f3b1fc4e7b3a9",
+        "changelog": "## Lumeed QScan v1.11.1 \u2014 Windowed build & full-window lock\n\n### Fixes\n- **No more CMD/console window** when launching QScan.\n- The access/lock screen now covers the **entire QScan window** instead of a small dialog.\n- The lock screen follows the QScan window if it is moved or resized.\n\n### Includes\n- Remote kill switch with the admin-selected 10-second to 5-minute check interval.\n- Startup update prompt with **Update Now** and **Remind Me Later**.\n- Automatic unlock after the administrator restores access.\n\n### SHA-256\n49221dec2326d5be288817c8b236691b2dfc6a161dcef68b5e3f3b1fc4e7b3a9"
       },
       "releases": [
+        {
+          "version": "v1.11.1",
+          "tag": "v1.11.1",
+          "name": "Lumeed QScan v1.11.1",
+          "published_at": "2026-12-14T05:04:23Z",
+          "file_size": "190.2 MB",
+          "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.1/LumeedQScan_Setup_1.11.1.exe",
+          "asset_name": "LumeedQScan_Setup_1.11.1.exe",
+          "sha256": "49221dec2326d5be288817c8b236691b2dfc6a161dcef68b5e3f3b1fc4e7b3a9",
+          "changelog": "## Lumeed QScan v1.11.1 \u2014 Windowed build & full-window lock\n\n### Fixes\n- **No more CMD/console window** when launching QScan.\n- The access/lock screen now covers the **entire QScan window** instead of a small dialog.\n- The lock screen follows the QScan window if it is moved or resized.\n\n### Includes\n- Remote kill switch with the admin-selected 10-second to 5-minute check interval.\n- Startup update prompt with **Update Now** and **Remind Me Later**.\n- Automatic unlock after the administrator restores access.\n\n### SHA-256\n49221dec2326d5be288817c8b236691b2dfc6a161dcef68b5e3f3b1fc4e7b3a9"
+        },
         {
           "version": "v1.11.0",
           "tag": "v1.11.0",
