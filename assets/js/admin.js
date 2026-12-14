@@ -1,28 +1,56 @@
 /* ==========================================================================
    LUMEED CONTROL CENTER — ADMIN PAGE CONTROLLER
-   Firebase Auth (REST) + Firestore control document updates.
+   Firebase Auth (REST) + Firestore control documents for Pcount and QScan.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var APP_ID = 'pcount';
   var DEFAULT_MESSAGE = 'This application has been temporarily locked by Lumeed IT. ' +
     'Please contact the IT department for assistance.';
 
   var control = window.LumeedControl;
 
+  var APPS = [
+    {
+      id: 'pcount',
+      name: 'Pcount',
+      subtitle: 'Lumeed Document Inventory · Windows x64',
+      minVersion: '1.8.1',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>'
+    },
+    {
+      id: 'qscan',
+      name: 'QScan',
+      subtitle: 'Lumeed QScan · Windows x64',
+      minVersion: '1.11.0',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
+    }
+  ];
+
   var session = null;
-  var current = { locked: false, message: '', updatedAt: '', updatedBy: '' };
   var busy = false;
   var loading = false;
-  var stateLoaded = false;
-  var messageDirty = false;
-  var pollDirty = false;
-
+  var states = {};
+  var dirty = {};
   var els = {};
+
+  APPS.forEach(function (app) {
+    states[app.id] = normalizeState(null);
+    states[app.id].loaded = false;
+    dirty[app.id] = { message: false, poll: false };
+  });
 
   function $(id) {
     return document.getElementById(id);
+  }
+
+  function appById(appId) {
+    for (var i = 0; i < APPS.length; i++) {
+      if (APPS[i].id === appId) {
+        return APPS[i];
+      }
+    }
+    return null;
   }
 
   function normalizeState(state) {
@@ -59,18 +87,29 @@
     if (!value) {
       return '—';
     }
-
     var date = new Date(value);
     return isNaN(date.getTime()) ? value : date.toLocaleString();
   }
 
-  function setActionStatus(message, kind) {
-    if (!els.actionStatus) {
+  function cardFor(appId) {
+    return els.appCards
+      ? els.appCards.querySelector('[data-app-id="' + appId + '"]')
+      : null;
+  }
+
+  function roleEl(appId, role) {
+    var card = cardFor(appId);
+    return card ? card.querySelector('[data-role="' + role + '"]') : null;
+  }
+
+  function setStatus(appId, message, kind) {
+    var status = roleEl(appId, 'status');
+    if (!status) {
       return;
     }
-    els.actionStatus.textContent = message || '';
-    els.actionStatus.className = 'admin-alert' + (kind ? ' admin-alert-' + kind : '');
-    els.actionStatus.hidden = !message;
+    status.textContent = message || '';
+    status.className = 'admin-alert' + (kind ? ' admin-alert-' + kind : '');
+    status.hidden = !message;
   }
 
   function showError(element, message) {
@@ -89,115 +128,159 @@
     element.hidden = true;
   }
 
-  function renderState() {
-    var locked = !!current.locked;
+  function cardHtml(app) {
+    return '<article class="admin-app-card" data-app-id="' + app.id + '">' +
+      '<div class="admin-app-head">' +
+        '<div class="admin-app-icon" aria-hidden="true">' + app.icon + '</div>' +
+        '<div class="admin-app-title">' +
+          '<h2>' + app.name + '</h2>' +
+          '<p>' + app.subtitle + '</p>' +
+        '</div>' +
+        '<span class="admin-badge is-loading" data-role="badge">Loading…</span>' +
+      '</div>' +
 
-    els.lockBadge.textContent = locked ? 'Locked' : 'Unlocked';
-    els.lockBadge.className = 'admin-badge ' + (locked ? 'is-locked' : 'is-unlocked');
+      '<dl class="admin-meta">' +
+        '<div><dt>Last changed</dt><dd data-role="updatedAt">—</dd></div>' +
+        '<div><dt>Changed by</dt><dd data-role="updatedBy">—</dd></div>' +
+        '<div><dt>Lock behaviour</dt><dd>Full block · internet required at launch</dd></div>' +
+      '</dl>' +
 
-    els.updatedAt.textContent = formatDate(current.updatedAt);
-    els.updatedBy.textContent = current.updatedBy || '—';
+      '<label class="admin-field admin-message-field">' +
+        '<span>Message shown on locked computers</span>' +
+        '<textarea data-role="message" rows="4" maxlength="500" spellcheck="true" ' +
+          'placeholder="' + DEFAULT_MESSAGE + '"></textarea>' +
+        '<small>Leave blank to use the default message.</small>' +
+      '</label>' +
 
-    els.lockBtn.textContent = locked ? 'Unlock Pcount' : 'Lock Pcount';
-    els.lockBtn.className = 'admin-lock-btn ' + (locked ? 'is-unlock' : 'is-lock');
+      '<label class="admin-field admin-poll-field">' +
+        '<span>Running app check interval</span>' +
+        '<select data-role="poll">' +
+          '<option value="10">10 seconds — fastest</option>' +
+          '<option value="15" selected>15 seconds — recommended</option>' +
+          '<option value="30">30 seconds</option>' +
+          '<option value="60">1 minute</option>' +
+          '<option value="300">5 minutes — fewest reads</option>' +
+        '</select>' +
+        '<small>Lock takes effect within this interval. Lower is faster but uses more Firestore reads.</small>' +
+      '</label>' +
 
-    if (!messageDirty) {
-      els.messageInput.value = current.message || '';
+      '<div class="admin-actions">' +
+        '<button type="button" class="admin-lock-btn is-lock" data-role="lock">Lock ' + app.name + '</button>' +
+        '<button type="button" class="action-btn-secondary" data-role="save">Save settings</button>' +
+      '</div>' +
+
+      '<div class="admin-alert" data-role="status" hidden></div>' +
+
+      '<div class="admin-note">' +
+        '<strong>Before locking:</strong> make sure the computers are running ' +
+        app.name + ' ' + app.minVersion + ' or later.' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderCards() {
+    if (!els.appCards) {
+      return;
     }
-    els.messageInput.placeholder = DEFAULT_MESSAGE;
+    els.appCards.innerHTML = APPS.map(cardHtml).join('');
+    renderAllStates();
+  }
 
-    var pollSeconds = current.pollSeconds || 15;
-    if (!pollDirty) {
-      els.pollSecondsInput.value = String(pollSeconds);
+  function renderState(appId) {
+    var state = states[appId];
+    var app = appById(appId);
+    var card = cardFor(appId);
+    if (!state || !app || !card) {
+      return;
     }
+
+    var badge = roleEl(appId, 'badge');
+    if (!state.loaded) {
+      badge.textContent = loading ? 'Loading…' : 'Unavailable';
+      badge.className = 'admin-badge is-loading';
+    } else {
+      badge.textContent = state.locked ? 'Locked' : 'Unlocked';
+      badge.className = 'admin-badge ' + (state.locked ? 'is-locked' : 'is-unlocked');
+    }
+
+    roleEl(appId, 'updatedAt').textContent = formatDate(state.updatedAt);
+    roleEl(appId, 'updatedBy').textContent = state.updatedBy || '—';
+
+    var lockBtn = roleEl(appId, 'lock');
+    lockBtn.textContent = state.locked
+      ? 'Unlock ' + app.name
+      : 'Lock ' + app.name;
+    lockBtn.className = 'admin-lock-btn ' + (state.locked ? 'is-unlock' : 'is-lock');
+
+    var messageInput = roleEl(appId, 'message');
+    if (!dirty[appId].message) {
+      messageInput.value = state.message || '';
+    }
+    messageInput.placeholder = DEFAULT_MESSAGE;
+
+    var pollInput = roleEl(appId, 'poll');
+    if (!dirty[appId].poll) {
+      pollInput.value = String(state.pollSeconds || 15);
+    }
+
+    var disabled = busy || loading || !state.loaded;
+    messageInput.disabled = disabled;
+    pollInput.disabled = disabled;
+    lockBtn.disabled = disabled;
+    roleEl(appId, 'save').disabled = disabled;
   }
 
-  function setBusy(value) {
-    busy = value;
-    updateActionAvailability();
+  function renderAllStates() {
+    APPS.forEach(function (app) {
+      renderState(app.id);
+    });
   }
 
-  function updateActionAvailability() {
-    var disabled = busy || loading || !stateLoaded;
-    els.lockBtn.disabled = disabled;
-    els.saveMessageBtn.disabled = disabled;
-    els.pollSecondsInput.disabled = disabled;
-    els.refreshBtn.disabled = busy;
-  }
-
-  function setLoginBusy(value) {
-    els.loginBtn.disabled = value;
-    els.loginBtn.textContent = value ? 'Signing in…' : 'Sign in';
-  }
-
-  function loadState(showLoadingBadge) {
-    if (busy || loading) {
+  function loadState(appId) {
+    if (!control || typeof control.fetchState !== 'function') {
       return Promise.resolve();
     }
 
-    if (!control || typeof control.fetchState !== 'function') {
-      setActionStatus('The control plane script did not load.', 'error');
+    return control.fetchState(appId).then(function (state) {
+      states[appId] = normalizeState(state);
+      states[appId].loaded = true;
+      renderState(appId);
+      setStatus(appId, '', '');
+    }).catch(function (error) {
+      states[appId].loaded = false;
+      renderState(appId);
+      setStatus(
+        appId,
+        'Could not load the control document: ' +
+          (error && error.message ? error.message : error),
+        'error'
+      );
+    });
+  }
+
+  function loadAllStates(showLoadingBadge) {
+    if (busy || loading) {
       return Promise.resolve();
     }
 
     loading = true;
     if (showLoadingBadge) {
-      els.lockBadge.textContent = 'Loading…';
-      els.lockBadge.className = 'admin-badge is-loading';
+      APPS.forEach(function (app) {
+        var badge = roleEl(app.id, 'badge');
+        if (badge) {
+          badge.textContent = 'Loading…';
+          badge.className = 'admin-badge is-loading';
+        }
+      });
     }
-    updateActionAvailability();
+    renderAllStates();
 
-    return control.fetchState(APP_ID).then(function (state) {
-      current = normalizeState(state);
-      stateLoaded = true;
-      renderState();
-      setActionStatus('', '');
-    }).catch(function (error) {
-      stateLoaded = false;
-      els.lockBadge.textContent = 'Unavailable';
-      els.lockBadge.className = 'admin-badge is-loading';
-      setActionStatus('Could not load the control document: ' +
-        (error && error.message ? error.message : error), 'error');
-    }).then(function () {
+    return Promise.all(APPS.map(function (app) {
+      return loadState(app.id);
+    })).then(function () {
       loading = false;
-      updateActionAvailability();
+      renderAllStates();
     });
-  }
-
-  function showLogin() {
-    if (els.dashboardPanel) {
-      els.dashboardPanel.hidden = true;
-    }
-    if (els.loginPanel) {
-      els.loginPanel.hidden = false;
-    }
-    hideError(els.loginError);
-    if (els.sessionEmail) {
-      els.sessionEmail.textContent = '';
-      els.sessionEmail.title = '';
-    }
-    if (els.signOutBtn) {
-      els.signOutBtn.hidden = true;
-    }
-    if (els.passwordInput) {
-      els.passwordInput.value = '';
-    }
-    messageDirty = false;
-    stateLoaded = false;
-    setActionStatus('', '');
-  }
-
-  function showDashboard() {
-    els.loginPanel.hidden = true;
-    els.dashboardPanel.hidden = false;
-    els.sessionEmail.textContent = session ? session.email : '';
-    els.sessionEmail.title = session && session.localId
-      ? 'Firebase UID: ' + session.localId
-      : '';
-    els.signOutBtn.hidden = !session;
-    messageDirty = false;
-    pollDirty = false;
-    loadState(true);
   }
 
   function ensureSession() {
@@ -220,26 +303,27 @@
     });
   }
 
-  function save(nextLocked) {
-    if (busy || loading || !stateLoaded) {
+  function save(appId, nextLocked) {
+    if (busy || loading || !states[appId].loaded) {
       return;
     }
 
-    var message = els.messageInput.value.trim();
-    var currentLocked = !!current.locked;
-    var pollSeconds = parseInt(els.pollSecondsInput.value, 10);
+    var app = appById(appId);
+    var message = roleEl(appId, 'message').value.trim();
+    var pollSeconds = parseInt(roleEl(appId, 'poll').value, 10);
     if (isNaN(pollSeconds)) {
       pollSeconds = 15;
     }
     pollSeconds = Math.max(10, Math.min(300, pollSeconds));
     var intervalText = formatInterval(pollSeconds);
+    var currentLocked = !!states[appId].locked;
 
     if (nextLocked !== currentLocked) {
       var prompt = nextLocked
-        ? 'Lock Pcount on ALL computers?\n\n' +
+        ? 'Lock ' + app.name + ' on ALL computers?\n\n' +
           'Running apps will lock within ' + intervalText + '. Apps that launch after ' +
           'the change will be blocked immediately.'
-        : 'Unlock Pcount on ALL computers?\n\n' +
+        : 'Unlock ' + app.name + ' on ALL computers?\n\n' +
           'Running apps will recover within ' + intervalText + '. Apps that launch after ' +
           'the change will work immediately.';
 
@@ -249,21 +333,23 @@
     }
 
     hideError(els.loginError);
-    setActionStatus('Saving…', 'info');
-    setBusy(true);
+    setStatus(appId, 'Saving…', 'info');
+    busy = true;
+    renderAllStates();
 
     ensureSession().then(function (activeSession) {
-      return control.updateControl(APP_ID, {
+      return control.updateControl(appId, {
         locked: nextLocked,
         message: message,
         pollSeconds: pollSeconds
       }, activeSession);
     }).then(function (state) {
-      current = normalizeState(state);
-      messageDirty = false;
-      pollDirty = false;
-      renderState();
-      setActionStatus(
+      states[appId] = normalizeState(state);
+      states[appId].loaded = true;
+      dirty[appId] = { message: false, poll: false };
+      renderState(appId);
+      setStatus(
+        appId,
         nextLocked
           ? 'Locked. Running apps will lock within ' + intervalText + '; new launches are blocked immediately.'
           : 'Unlocked. Running apps will recover within ' + intervalText + '; new launches work immediately.',
@@ -278,7 +364,8 @@
       }
 
       if (error && error.status === 403) {
-        setActionStatus(
+        setStatus(
+          appId,
           'Save failed: this admin account is not allowed by the Firestore rules. ' +
           'Confirm its UID in firestore.control.rules.',
           'error'
@@ -286,11 +373,59 @@
         return;
       }
 
-      setActionStatus('Save failed: ' +
-        (error && error.message ? error.message : error), 'error');
+      setStatus(
+        appId,
+        'Save failed: ' + (error && error.message ? error.message : error),
+        'error'
+      );
     }).then(function () {
-      setBusy(false);
+      busy = false;
+      renderAllStates();
     });
+  }
+
+  function showLogin() {
+    if (els.dashboardPanel) {
+      els.dashboardPanel.hidden = true;
+    }
+    if (els.loginPanel) {
+      els.loginPanel.hidden = false;
+    }
+    hideError(els.loginError);
+    if (els.sessionEmail) {
+      els.sessionEmail.textContent = '';
+      els.sessionEmail.title = '';
+    }
+    if (els.signOutBtn) {
+      els.signOutBtn.hidden = true;
+    }
+    if (els.passwordInput) {
+      els.passwordInput.value = '';
+    }
+
+    APPS.forEach(function (app) {
+      states[app.id] = normalizeState(null);
+      states[app.id].loaded = false;
+      dirty[app.id] = { message: false, poll: false };
+    });
+    renderAllStates();
+  }
+
+  function showDashboard() {
+    els.loginPanel.hidden = true;
+    els.dashboardPanel.hidden = false;
+    els.sessionEmail.textContent = session ? session.email : '';
+    els.sessionEmail.title = session && session.localId
+      ? 'Firebase UID: ' + session.localId
+      : '';
+    els.signOutBtn.hidden = !session;
+
+    APPS.forEach(function (app) {
+      states[app.id].loaded = false;
+      dirty[app.id] = { message: false, poll: false };
+    });
+    renderAllStates();
+    loadAllStates(true);
   }
 
   function handleLogin(event) {
@@ -318,21 +453,22 @@
       els.passwordInput.value = '';
       showDashboard();
     }).catch(function (error) {
-      showError(els.loginError,
-        error && error.message ? error.message : 'Sign-in failed.');
+      showError(
+        els.loginError,
+        error && error.message ? error.message : 'Sign-in failed.'
+      );
     }).then(function () {
       setLoginBusy(false);
     });
   }
 
+  function setLoginBusy(value) {
+    els.loginBtn.disabled = value;
+    els.loginBtn.textContent = value ? 'Signing in…' : 'Sign in';
+  }
+
   function handleSignOut() {
     session = null;
-    current = normalizeState(null);
-    messageDirty = false;
-    pollDirty = false;
-    els.messageInput.value = '';
-    els.pollSecondsInput.value = '15';
-    renderState();
     showLogin();
   }
 
@@ -348,20 +484,15 @@
       sessionEmail: $('sessionEmail'),
       signOutBtn: $('signOutBtn'),
       refreshBtn: $('refreshBtn'),
-      lockBadge: $('lockBadge'),
-      updatedAt: $('updatedAt'),
-      updatedBy: $('updatedBy'),
-      messageInput: $('messageInput'),
-      pollSecondsInput: $('pollSecondsInput'),
-      lockBtn: $('lockBtn'),
-      saveMessageBtn: $('saveMessageBtn'),
-      actionStatus: $('actionStatus')
+      appCards: $('appCards')
     };
 
     if (!control) {
       showError(els.loginError, 'The control plane script did not load.');
       return;
     }
+
+    renderCards();
 
     try {
       var savedEmail = localStorage.getItem('lumeed-control-email');
@@ -373,30 +504,56 @@
     els.loginForm.addEventListener('submit', handleLogin);
     els.signOutBtn.addEventListener('click', handleSignOut);
     els.refreshBtn.addEventListener('click', function () {
-      setActionStatus('Refreshing…', 'info');
-      loadState(true);
+      loadAllStates(true);
     });
-    els.lockBtn.addEventListener('click', function () {
-      save(!current.locked);
+
+    els.appCards.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-role]');
+      if (!button) {
+        return;
+      }
+      var card = button.closest('[data-app-id]');
+      if (!card) {
+        return;
+      }
+      var appId = card.getAttribute('data-app-id');
+      var role = button.getAttribute('data-role');
+      if (role === 'lock') {
+        save(appId, !states[appId].locked);
+      } else if (role === 'save') {
+        save(appId, !!states[appId].locked);
+      }
     });
-    els.saveMessageBtn.addEventListener('click', function () {
-      save(!!current.locked);
+
+    els.appCards.addEventListener('input', function (event) {
+      var target = event.target;
+      if (!target.matches('textarea[data-role="message"]')) {
+        return;
+      }
+      var card = target.closest('[data-app-id]');
+      if (card) {
+        dirty[card.getAttribute('data-app-id')].message = true;
+      }
     });
-    els.messageInput.addEventListener('input', function () {
-      messageDirty = true;
-    });
-    els.pollSecondsInput.addEventListener('change', function () {
-      pollDirty = true;
+
+    els.appCards.addEventListener('change', function (event) {
+      var target = event.target;
+      if (!target.matches('select[data-role="poll"]')) {
+        return;
+      }
+      var card = target.closest('[data-app-id]');
+      if (card) {
+        dirty[card.getAttribute('data-app-id')].poll = true;
+      }
     });
 
     setInterval(function () {
-      if (session && !busy && !document.hidden) {
-        loadState();
+      if (session && !busy && !loading && !document.hidden) {
+        loadAllStates(false);
       }
     }, 60 * 1000);
 
     showLogin();
-    renderState();
   }
 
   if (document.readyState === 'loading') {

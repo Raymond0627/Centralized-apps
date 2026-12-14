@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-14T04:14:05Z",
+    "last_updated": "2026-12-14T04:39:27Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -24,7 +24,7 @@
       "tagline": "Automated OCR Document Renaming & Date Extraction System",
       "description": "Automated date extraction and intelligent batch PDF renaming engine using high-performance OCR. Features blank page detection, dark-themed PyQt6 review interface, and standardized corporate taxonomy mapping.",
       "repo": "Raymond0627/Automated-System",
-      "asset_name": "LumeedQScan_Setup_1.10.2.exe",
+      "asset_name": "LumeedQScan_Setup_1.11.0.exe",
       "category": "Quality & Inspection",
       "icon": "ocr",
       "platform": "Windows x64",
@@ -37,17 +37,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.10.2",
-        "tag": "v1.10.2",
-        "name": "Lumeed QScan 1.10.2",
-        "published_at": "2026-11-26T08:01:09Z",
-        "file_size": "190.1 MB",
-        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.10.2/LumeedQScan_Setup_1.10.2.exe",
-        "asset_name": "LumeedQScan_Setup_1.10.2.exe",
-        "sha256": "4d5f9fe57009afbb4b3f436a853b5c8e845c0bca1c58c10f887d0409d3bdcab6",
-        "changelog": "## New: in-app update indicator\n\n- Added a minimal update icon in the Dashboard header, next to the IDLE status pill.\n- **Dark/black** when up to date.\n- **Red** when a newer version is available.\n- Hover shows the version, e.g. `Update v1.10.3 available \u2014 click to install`.\n- Click the red icon to open the download/install dialog.\n- Click the dark icon to check again; the status bar confirms you are up to date.\n- The old automatic update popup on startup is replaced by this icon.\n- **Settings \u2192 Check for Updates** now syncs the same indicator.\n\n## Also included\n\n- All 1.10.1 page-validation speed fixes: rotate/blank updates only the edited page, with no white flash and lightweight undo.\n- 199 automated tests pass.\n\n## Install\n\nDownload `LumeedQScan_Setup_1.10.2.exe` and run it. Existing settings, sessions and output folders are preserved."
+        "version": "v1.11.0",
+        "tag": "v1.11.0",
+        "name": "Lumeed QScan v1.11.0",
+        "published_at": "2026-12-14T04:39:23Z",
+        "file_size": "190.2 MB",
+        "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.0/LumeedQScan_Setup_1.11.0.exe",
+        "asset_name": "LumeedQScan_Setup_1.11.0.exe",
+        "sha256": "92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a",
+        "changelog": "## Lumeed QScan v1.11.0 \u2014 Remote Access Control & Update Notifications\n\n### New: Remote kill switch\n- QScan verifies its access status with the Lumeed Control service at launch and at the admin-selected interval (10 seconds to 5 minutes; default **15 seconds**).\n- Locking QScan from the Lumeed Central Portal blocks every installed PC running 1.11.0 or later.\n- The lock screen cancels a running pipeline/scan and disables all tabs.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### New: Automatic update notification\n- When a newer release is available, QScan now shows the update dialog at startup, with **Update Now** and **Remind Me Later**.\n- Remind Me Later postpones that exact version for 24 hours; the red update indicator stays available for a manual check.\n- Settings \u2192 Check for Updates remains available.\n\n### Also\n- Access diagnostics are written to %APPDATA%\\LumeedQScan\\access.log.\n- Installer versioning now matches the app version.\n\n### SHA-256\n92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a"
       },
       "releases": [
+        {
+          "version": "v1.11.0",
+          "tag": "v1.11.0",
+          "name": "Lumeed QScan v1.11.0",
+          "published_at": "2026-12-14T04:39:23Z",
+          "file_size": "190.2 MB",
+          "download_url": "https://github.com/Raymond0627/Automated-System/releases/download/v1.11.0/LumeedQScan_Setup_1.11.0.exe",
+          "asset_name": "LumeedQScan_Setup_1.11.0.exe",
+          "sha256": "92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a",
+          "changelog": "## Lumeed QScan v1.11.0 \u2014 Remote Access Control & Update Notifications\n\n### New: Remote kill switch\n- QScan verifies its access status with the Lumeed Control service at launch and at the admin-selected interval (10 seconds to 5 minutes; default **15 seconds**).\n- Locking QScan from the Lumeed Central Portal blocks every installed PC running 1.11.0 or later.\n- The lock screen cancels a running pipeline/scan and disables all tabs.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### New: Automatic update notification\n- When a newer release is available, QScan now shows the update dialog at startup, with **Update Now** and **Remind Me Later**.\n- Remind Me Later postpones that exact version for 24 hours; the red update indicator stays available for a manual check.\n- Settings \u2192 Check for Updates remains available.\n\n### Also\n- Access diagnostics are written to %APPDATA%\\LumeedQScan\\access.log.\n- Installer versioning now matches the app version.\n\n### SHA-256\n92b73234e3c344cd0d9399cd25ae0d5372e19bfe5115abca90deb14fd418694a"
+        },
         {
           "version": "v1.10.2",
           "tag": "v1.10.2",

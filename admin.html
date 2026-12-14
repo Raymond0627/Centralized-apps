@@ -98,77 +98,11 @@
         <button type="button" id="refreshBtn" class="action-btn-secondary">Refresh</button>
       </div>
 
-      <article class="admin-app-card" aria-labelledby="pcountTitle">
-        <div class="admin-app-head">
-          <div class="admin-app-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="16" height="20" x="4" y="2" rx="2"/>
-              <line x1="8" x2="16" y1="6" y2="6"/>
-              <line x1="16" x2="16" y1="14" y2="18"/>
-              <path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/>
-              <path d="M12 14h.01"/><path d="M8 14h.01"/>
-              <path d="M12 18h.01"/><path d="M8 18h.01"/>
-            </svg>
-          </div>
-
-          <div class="admin-app-title">
-            <h2 id="pcountTitle">Pcount</h2>
-            <p>Lumeed Document Inventory · Windows x64</p>
-          </div>
-
-          <span id="lockBadge" class="admin-badge is-loading">Loading…</span>
-        </div>
-
-        <dl class="admin-meta">
-          <div>
-            <dt>Last changed</dt>
-            <dd id="updatedAt">—</dd>
-          </div>
-          <div>
-            <dt>Changed by</dt>
-            <dd id="updatedBy">—</dd>
-          </div>
-          <div>
-            <dt>Lock behaviour</dt>
-            <dd>Full block · internet required at launch</dd>
-          </div>
-        </dl>
-
-        <label class="admin-field admin-message-field">
-          <span>Message shown on locked computers</span>
-          <textarea id="messageInput" rows="4" maxlength="500" spellcheck="true"
-                    placeholder="This application has been temporarily locked by Lumeed IT. Please contact the IT department for assistance."></textarea>
-          <small id="messageHint">Leave blank to use the default message.</small>
-        </label>
-
-        <label class="admin-field admin-poll-field">
-          <span>Running app check interval</span>
-          <select id="pollSecondsInput">
-            <option value="10">10 seconds — fastest</option>
-            <option value="15" selected>15 seconds — recommended</option>
-            <option value="30">30 seconds</option>
-            <option value="60">1 minute</option>
-            <option value="300">5 minutes — fewest reads</option>
-          </select>
-          <small>Lock takes effect within this interval. Lower is faster but uses more Firestore reads.</small>
-        </label>
-
-        <div class="admin-actions">
-          <button type="button" id="lockBtn" class="admin-lock-btn is-lock">Lock Pcount</button>
-          <button type="button" id="saveMessageBtn" class="action-btn-secondary">Save settings</button>
-        </div>
-
-        <div id="actionStatus" class="admin-alert" hidden></div>
-
-        <div class="admin-note">
-          <strong>Before locking:</strong> make sure the computers are running Pcount 1.8.1
-          or later. Older versions do not support the fast check interval yet.
-        </div>
-      </article>
+      <div id="appCards" class="admin-app-grid"></div>
 
       <p class="admin-footnote">
-        While Pcount is locked, the public portal shows a “Temporarily locked” badge
-        and disables the installer download button.
+        While an application is locked, the public portal shows a “Temporarily locked” badge
+        and disables its installer download button.
       </p>
     </section>
 

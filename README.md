@@ -213,17 +213,18 @@ Two helper scripts:
 
 ## 3.3 Remote Application Lock (Control Center)
 
-The portal includes an admin-only kill switch for the desktop applications.
-It uses a **separate Firebase project** (`control-app-a4535`) so the Trueput
-dataset and its open rules are untouched.
+The portal includes an admin-only kill switch for the desktop applications
+(Pcount and QScan). It uses a **separate Firebase project**
+(`control-app-a4535`) so the Trueput dataset and its open rules are untouched.
 
 ### How it works
 
 - `admin.html` signs in with a Firebase Auth email/password admin account.
-- Locking writes one document:
+- Each app has one document:
 
   ```
   lumeed_app_control/pcount
+  lumeed_app_control/qscan
   {
     locked:      true,
     message:     "Shown on the locked computer",
@@ -233,17 +234,19 @@ dataset and its open rules are untouched.
   }
   ```
 
-- Pcount 1.8.1+ reads the document at launch and then at the check interval
-  selected in the admin page (10 seconds to 5 minutes; default **15 seconds**).
-  A locked response replaces the app with a full-screen lock and cancels
-  running scans/uploads. Apps that launch after the change lock immediately.
+- Pcount 1.8.1+ and QScan 1.11.0+ read their document at launch and then at the
+  check interval selected in the admin page (10 seconds to 5 minutes; default
+  **15 seconds**). A locked response replaces the app with a full-screen lock
+  and cancels running scans/uploads (Pcount) or the pipeline (QScan). Apps that
+  launch after the change lock immediately.
 - A running app tolerates up to five minutes of continuous failed checks before
   it blocks, so a brief network drop does not stop an active session.
-- The public catalog reads the same document and shows a **Temporarily
+- The public catalog reads the same documents and shows a **Temporarily
   locked** badge while disabling the installer download button.
-- The document is world-readable (the desktop apps have no login) and writable
-  only by the admin UID in [`firestore.control.rules`](firestore.control.rules).
-  Do not put sensitive information in the lock message.
+- The documents are world-readable (the desktop apps have no login) and
+  writable only by the admin UID in
+  [`firestore.control.rules`](firestore.control.rules). Do not put sensitive
+  information in the lock message.
 
 ### One-time Firebase setup
 
@@ -251,24 +254,26 @@ dataset and its open rules are untouched.
 2. Authentication → Sign-in method → enable **Email/Password**.
 3. Authentication → Users → add the admin account. Copy its UID into
    `firestore.control.rules` and publish the rules.
-4. Firestore → Data → create `lumeed_app_control/pcount` (the admin page can
-   also create it on the first save).
+4. Firestore → Data → create `lumeed_app_control/pcount` and
+   `lumeed_app_control/qscan` (the admin page can also create either on the
+   first save).
 5. Keep the project's web API key unrestricted, or restrict it to the
    Identity Toolkit + Cloud Firestore APIs. Do **not** add HTTP-referrer
-   restrictions: the desktop app has no referrer.
+   restrictions: the desktop apps have no referrer.
 
 ### Using the lock
 
 1. Open `admin.html` on the deployed portal and sign in.
-2. Choose the **Running app check interval** (10 seconds is the fastest,
-   default 15 seconds).
-3. Edit the message, then click **Lock Pcount** or **Unlock Pcount**.
+2. Choose the **Running app check interval** for each app (10 seconds is the
+   fastest, default 15 seconds).
+3. Edit the message, then click **Lock Pcount**, **Lock QScan**, or their
+   unlock buttons.
 4. Running apps react within the selected interval; apps that launch afterwards
    react immediately.
 
-> Only Pcount 1.8.1 or later reads the interval setting and supports fast
-> locking. Pcount 1.8.0 still checks every five minutes; older installs must
-> update once before the switch can affect them.
+> Only Pcount 1.8.1+ and QScan 1.11.0+ read the interval setting and support
+> fast locking. Older installs must update once before the switch can affect
+> them.
 
 ---
 
