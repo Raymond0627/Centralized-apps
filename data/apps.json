@@ -6,7 +6,7 @@
     "description": "Unified access to Lumeed internal desktop systems, automated tools, and enterprise web applications.",
     "github_owner": "Raymond0627",
     "support_contact": "it@lumeed.internal",
-    "last_updated": "2026-12-14T03:10:02Z",
+    "last_updated": "2026-12-14T03:11:52Z",
     "brand_colors": {
       "primary": "#6C5CC8",
       "primary_hover": "#5848B8",
@@ -222,7 +222,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.7.17-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.8.0-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -235,17 +235,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.7.17",
-        "tag": "v1.7.17",
-        "name": "Lumeed Pcount v1.7.17",
-        "published_at": "2026-12-10T02:00:41Z",
+        "version": "v1.8.0",
+        "tag": "v1.8.0",
+        "name": "Lumeed Pcount v1.8.0",
+        "published_at": "2026-12-14T03:11:13Z",
         "file_size": "97.1 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.7.17/Lumeed-Pcount-Setup-1.7.17-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.7.17-x64.exe",
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.0/Lumeed-Pcount-Setup-1.8.0-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.8.0-x64.exe",
         "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
-        "changelog": "## ECMS Drive folder actions\n\n### Copy all paths\n\nRight-click a folder and choose **Copy all paths**. A blocking loading screen now shows progress and a Cancel button. Folder listings run with more parallelism and a per-folder timeout, so one slow ECMS response no longer makes the whole operation appear stuck.\n\n### Delete all files\n\nRight-click a folder and choose **Delete all files\u2026**. It recursively walks every subfolder and deletes only documents through the ECMS document-delete API. Folder objects are not deleted.\n\n- Confirmation is required before deletion\n- Blocking loading screen shows folders scanned and files deleted\n- Cancel stops the operation\n- Failed files are reported; deleted files go to ECMS trash\n\n295 tests passing.\n\n## Install\n\nDownload the attached installer. This build is not installed automatically."
+        "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control\n\n### New: Remote kill switch\n- Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes.\n- Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later.\n- A locked app shows a full-screen lock and cancels running scans/uploads immediately.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### Strict verification\n- Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access.\n- While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.\n\n### Also\n- Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`.\n- Installer versioning now follows the project version automatically.\n\nDownload **Lumeed-Pcount-Setup-1.8.0-x64.exe** below."
       },
       "releases": [
+        {
+          "version": "v1.8.0",
+          "tag": "v1.8.0",
+          "name": "Lumeed Pcount v1.8.0",
+          "published_at": "2026-12-14T03:11:13Z",
+          "file_size": "97.1 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.0/Lumeed-Pcount-Setup-1.8.0-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.8.0-x64.exe",
+          "sha256": "f6ed8ea903f32c6135ae3db31a1398b98d2fd800b8d60f05cbffb6d55637298b",
+          "changelog": "## Lumeed Pcount v1.8.0 \u2014 Remote Access Control\n\n### New: Remote kill switch\n- Pcount now verifies its access status with the Lumeed Control service at launch and every 5 minutes.\n- Locking Pcount from the Lumeed Central Portal blocks every installed PC running 1.8.0 or later.\n- A locked app shows a full-screen lock and cancels running scans/uploads immediately.\n- Unlocking restores the app automatically; no reinstall is required.\n\n### Strict verification\n- Internet is required at launch. If the status cannot be verified, the app shows a Retry screen and blocks access.\n- While running, short network interruptions are tolerated for up to three checks (~15 minutes), then the app blocks until verification returns.\n\n### Also\n- Access diagnostics are written to `%LOCALAPPDATA%\\LumeedPcount\\access.log`.\n- Installer versioning now follows the project version automatically.\n\nDownload **Lumeed-Pcount-Setup-1.8.0-x64.exe** below."
+        },
         {
           "version": "v1.7.17",
           "tag": "v1.7.17",
