@@ -266,7 +266,7 @@
       "tagline": "High-Performance PDF Page Counting & Volume Audit System",
       "description": "High-performance PDF page counting and volume audit utility built with .NET 8 and WinUI 3. Features recursive local and network directory scanning, PdfPig memory-efficient page extraction, duplicate detection by content hash, and per-folder breakdown reporting.",
       "repo": "Raymond0627/Page-Counter",
-      "asset_name": "Lumeed-Pcount-Setup-1.8.1-x64.exe",
+      "asset_name": "Lumeed-Pcount-Setup-1.8.2-x64.exe",
       "category": "Operations & Metrics",
       "icon": "calculator",
       "platform": "Windows x64",
@@ -279,17 +279,28 @@
         "arch": "x86-64 / x64 Architecture"
       },
       "latest_release": {
-        "version": "v1.8.1",
-        "tag": "v1.8.1",
-        "name": "Lumeed Pcount v1.8.1",
-        "published_at": "2026-12-14T03:33:27Z",
+        "version": "v1.8.2",
+        "tag": "v1.8.2",
+        "name": "Lumeed Pcount 1.8.2",
+        "published_at": "2026-12-15T02:06:24Z",
         "file_size": "97.1 MB",
-        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.1/Lumeed-Pcount-Setup-1.8.1-x64.exe",
-        "asset_name": "Lumeed-Pcount-Setup-1.8.1-x64.exe",
-        "sha256": "28edba8cdeaf6960911a76aca627c758f1943ff4518d9cd53a7996870cb535d9",
-        "changelog": "## Lumeed Pcount v1.8.1 \u2014 Fast remote lock\n\n### Lock takes effect in about 15 seconds\n- New: the admin page controls the check interval from **10 seconds to 5 minutes**.\n- Default: **15 seconds**. Choose **10 seconds** for near-instant locking.\n- Apps that launch after a lock change still block immediately.\n- A running app still tolerates up to five minutes of continuous network failures before blocking, so a brief Wi-Fi drop does not stop work.\n\n### Install\nDownload **Lumeed-Pcount-Setup-1.8.1-x64.exe** below. Older versions do not support the fast check interval; update once.\n\n### SHA-256\n28edba8cdeaf6960911a76aca627c758f1943ff4518d9cd53a7996870cb535d9"
+        "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.2/Lumeed-Pcount-Setup-1.8.2-x64.exe",
+        "asset_name": "Lumeed-Pcount-Setup-1.8.2-x64.exe",
+        "sha256": "d9970fbac4cfa3e367070ab3e605239799fa56e623910a111a7e298125fd6dfc",
+        "changelog": "## Lumeed Pcount 1.8.2 \u2014 Monthly Scan Summary\n\n### New on the Scan tab\n- A **Monthly Scan Summary** card groups every PDF by the original file's **Windows Date modified**.\n- Shows **Documents**, **Pages**, and **Months**, with a month-by-month table and volume bar.\n- Documents are counted while the folder is being scanned; page totals fill in as each PDF is read.\n- **Export CSV** saves Month, Documents, Pages, and the total.\n- The summary covers the **whole scan**, even when a subfolder is selected in the tree.\n\n### No scan behavior changes\n- Page counting, cancellation, duplicate detection, folder tree, and the Scan button work exactly as before.\n- Date modified comes from the same `FileInfo` read already used for file size/page count \u2014 no second pass.\n- Zipped PDFs use the zip entry timestamp; if unavailable, the archive's Date modified is used.\n\n### Install\nDownload **Lumeed-Pcount-Setup-1.8.2-x64.exe** below. It installs over 1.8.x and keeps your settings.\n\n### SHA-256\n`d9970fbac4cfa3e367070ab3e605239799fa56e623910a111a7e298125fd6dfc`\n\n315 tests passing."
       },
       "releases": [
+        {
+          "version": "v1.8.2",
+          "tag": "v1.8.2",
+          "name": "Lumeed Pcount 1.8.2",
+          "published_at": "2026-12-15T02:06:24Z",
+          "file_size": "97.1 MB",
+          "download_url": "https://github.com/Raymond0627/Page-Counter/releases/download/v1.8.2/Lumeed-Pcount-Setup-1.8.2-x64.exe",
+          "asset_name": "Lumeed-Pcount-Setup-1.8.2-x64.exe",
+          "sha256": "d9970fbac4cfa3e367070ab3e605239799fa56e623910a111a7e298125fd6dfc",
+          "changelog": "## Lumeed Pcount 1.8.2 \u2014 Monthly Scan Summary\n\n### New on the Scan tab\n- A **Monthly Scan Summary** card groups every PDF by the original file's **Windows Date modified**.\n- Shows **Documents**, **Pages**, and **Months**, with a month-by-month table and volume bar.\n- Documents are counted while the folder is being scanned; page totals fill in as each PDF is read.\n- **Export CSV** saves Month, Documents, Pages, and the total.\n- The summary covers the **whole scan**, even when a subfolder is selected in the tree.\n\n### No scan behavior changes\n- Page counting, cancellation, duplicate detection, folder tree, and the Scan button work exactly as before.\n- Date modified comes from the same `FileInfo` read already used for file size/page count \u2014 no second pass.\n- Zipped PDFs use the zip entry timestamp; if unavailable, the archive's Date modified is used.\n\n### Install\nDownload **Lumeed-Pcount-Setup-1.8.2-x64.exe** below. It installs over 1.8.x and keeps your settings.\n\n### SHA-256\n`d9970fbac4cfa3e367070ab3e605239799fa56e623910a111a7e298125fd6dfc`\n\n315 tests passing."
+        },
         {
           "version": "v1.8.1",
           "tag": "v1.8.1",
